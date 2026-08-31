@@ -1,46 +1,43 @@
 % !TEX root =  master.tex
 \chapter{Beispiel-Kapitel: Gebrauchsanleitung \LaTeX}
 
-\nocite{*}
-
 In diesem Kapitel werden die Grundlagen von \LaTeX\index{LaTeX@\LaTeX} vorgestellt.
 
 \section{Übersicht über die Vorlage}
 Die Vorlage wurde im UTF-8 Encoding erstellt. Sollten daher z.\,B. Umlaute in Ihrem \LaTeX-Editor nicht korrekt dargestellt werden, überprüfen Sie bitte die Encoding-Ein\-stel\-lun\-gen des Editors. In seltenen Fällen müssen Sie die Vorlage danach noch einmal neu in den Editor einbinden. 
 Die Vorlage beinhaltet die folgenden, in Tabelle \vref{tab:dateien} aufgelisteten Dateien: 
 \begin{table}[h!]
-	\centering
+    \centering
 \begin{tabular}{lp{10cm}}
-	\textbf{Dateiname} & \textbf{Beschreibung}\\\toprule
-	\texttt{master.tex} & Die Hauptdatei. Alle anderen Dateien werden von dieser Datei eingezogen. \\
-	\texttt{abstract.tex} & Die Kurzfassung der Arbeit. \\	
-	\texttt{config.tex} & Konfigurationseinstellungen 	 der einzelnen Pakete\\
-	\texttt{acronyms.tex} & Definition von Abkürzungen. \\
-	\texttt{titlepage.tex} & Titelseite der Arbeit. \textbf{Bitte Anpassen!}\\
-	\texttt{anleitung.tex} & Diese Anleitung\\ 
-	\texttt{bibliography.bib}&  Die Literaturdatenbank -- hier können Sie die verwendete Literatur einpflegen.\\
-	\texttt{ewerkl.tex} & Ehrenwörtliche Erklärung. \textbf{Bitte Anpassen!}\\
-	\texttt{appendix.tex} & Anhang bzw. Anhänge \\\bottomrule
+    \textbf{Dateiname} & \textbf{Beschreibung}\\\toprule
+    \texttt{master.tex} & Die Hauptdatei. Alle anderen Dateien werden von dieser Datei eingezogen. \\
+    \texttt{abstract.tex} & Die Kurzfassung der Arbeit. \\  
+    \texttt{config.tex} & Konfigurationseinstellungen    der einzelnen Pakete\\
+    \texttt{acronyms.tex} & Definition von Abkürzungen. \\
+    \texttt{titlepage.tex} & Titelseite der Arbeit. \textbf{Bitte Anpassen!}\\
+    \texttt{anleitung.tex} & Diese Anleitung\\ 
+    \texttt{bibliography.bib}&  Die Literaturdatenbank -- hier können Sie die verwendete Literatur einpflegen.\\
+    \texttt{ewerkl.tex} & Ehrenwörtliche Erklärung. \textbf{Bitte Anpassen!}\\
+    \texttt{appendix.tex} & Anhang bzw. Anhänge \\\bottomrule
 \end{tabular}
 \caption{\label{tab:dateien}Übersicht über die Dateien der Vorlage}
 \end{table}
 
 Es werden -- unter anderem -- die folgenden Zusatzpakete von dieser Vorlage eingezogen und sollten daher in aktuellen Versionen installiert sein: 
 \begin{itemize}
-	\item\texttt{KOMA-Script} bzw. die Dokumentenklasse \texttt{scrreprt}
-	\item\texttt{hyperref} für PDF-Informationen und Links 
-	\item \texttt{babel} für länderspezifische Einstellungen
-	\item \texttt{csquotes} für sprachabhängige Anführungszeichen (Befehl: \texttt{\textbackslash enquote})
-	\item \texttt{acronym} für das Erstellen des Abkürzungsverzeichnisses 
-	\item \texttt{booktabs} für das typografisch schöne Setzen von Tabellen 
-	\item \texttt{varioref} für einfaches Referenzieren 
-	\item \texttt{listings} für schöne Quelltexte
-	\item \texttt{algorithm} für schöne Algorithmen
-	\item \texttt{bibltatex} und \texttt{biber} für die Erstellung des Literaturverzeichnisses.
+    \item\texttt{KOMA-Script} bzw. die Dokumentenklasse \texttt{scrreprt}
+    \item\texttt{hyperref} für PDF-Informationen und Links 
+    \item \texttt{babel} für länderspezifische Einstellungen
+    \item \texttt{csquotes} für sprachabhängige Anführungszeichen (Befehl: \texttt{\textbackslash enquote})
+    \item \texttt{acronym} für das Erstellen des Abkürzungsverzeichnisses 
+    \item \texttt{booktabs} für das typografisch schöne Setzen von Tabellen 
+    \item \texttt{varioref} für einfaches Referenzieren 
+    \item \texttt{listings} für schöne Quelltexte
+    \item \texttt{algorithm} für schöne Algorithmen
+    \item \texttt{bibltatex} und \texttt{biber} für die Erstellung des Literaturverzeichnisses.
 \end{itemize}
 Alle Konfigurationen dieser Vorlage\index{Vorlage} können in der Datei \texttt{config.tex} eingesehen und ggf. verändert werden. Bitte schauen Sie sich die entsprechenden Dokumentationen 
 der Pakete an (\url{https://www.ctan.org}), um deren Verwendung und Möglichkeiten jenseits der hier gezeigten Beispiele zu erlernen.
-
 
 \section{Übersetzung von \LaTeX-Dateien}
 Die Übersetzung von \LaTeX-Dateien erfolgt in mehreren Schritten und unter der Zuhilfenahme unterschiedlicher Programme. Das 
@@ -109,25 +106,25 @@ werden, da die diese dann beliebig skalieren können.
 
 \lipsum[1]
 \begin{table}
-	\centering
-	\begin{tabular}{p{3cm}crl}
-		\textbf{Spalte 1} & \textbf{Spalte 2} & \textbf{Spalte 3} & \textbf{Spalte 4}\\\toprule
-		Zeile 1 Spalte 1 &  Zeile 1 Spalte 2 & Zeile 1 Spalte 3 & Zeile 1 Spalte 4\\
-		Zeile 2 Spalte 2 &  Zeile 2 Spalte 2 & Zeile 2 Spalte 3 & Zeile 2 Spalte 4\\\midrule
-		Zeile 3 Spalte 1 &  Zeile 3 Spalte 2 & Zeile 3 Spalte 3 & Zeile 3 Spalte 4\\
-		Zeile 4 Spalte 1 &  Zeile 4 Spalte 2 & Zeile 4 Spalte 3 & Zeile 4 Spalte 4\\\bottomrule
-	\end{tabular}
-	\caption[Testtabelle]{\label{tab:tabelle1}Testtabelle}
+    \centering
+    \begin{tabular}{p{3cm}crl}
+        \textbf{Spalte 1} & \textbf{Spalte 2} & \textbf{Spalte 3} & \textbf{Spalte 4}\\\toprule
+        Zeile 1 Spalte 1 &  Zeile 1 Spalte 2 & Zeile 1 Spalte 3 & Zeile 1 Spalte 4\\
+        Zeile 2 Spalte 2 &  Zeile 2 Spalte 2 & Zeile 2 Spalte 3 & Zeile 2 Spalte 4\\\midrule
+        Zeile 3 Spalte 1 &  Zeile 3 Spalte 2 & Zeile 3 Spalte 3 & Zeile 3 Spalte 4\\
+        Zeile 4 Spalte 1 &  Zeile 4 Spalte 2 & Zeile 4 Spalte 3 & Zeile 4 Spalte 4\\\bottomrule
+    \end{tabular}
+    \caption[Testtabelle]{\label{tab:tabelle1}Testtabelle}
 \end{table}
 
 \begin{figure}
-	\centering 
-	\includegraphics[scale=0.16]{\imagedir/CRISP-DM.png}
-	\captionsetup{format=hang}
-	\caption[Optionaler Kurztitel für das Abbildunggsverzeichnis]{\label{fig:test}Demo-Abbildung, um zu verdeutlichen, wie gleitende Objekte 
-		gesetzt werden und wie entsprechend die Quelle zitiert wird. \\Quelle: \cite[][S. 223]{TD15}}
+    \centering 
+    \includegraphics[scale=0.16]{\imagedir/CRISP-DM.png}
+    \captionsetup{format=hang}
+    \caption[Optionaler Kurztitel für das Abbildunggsverzeichnis]{\label{fig:test}Demo-Abbildung, um zu verdeutlichen, wie gleitende Objekte 
+        gesetzt werden und wie entsprechend die Quelle zitiert wird. \\Quelle: \cite[][S. 223]{TD15}}
 \end{figure}
-	
+    
 \subsection{Mathematische Formeln}
 Auch\index{mathematisch!Formel} mathematische Ausdrücke\index{mathematisch!Ausdruck} können mit \LaTeX~ sehr gut gesetzt werden, wie man anhand der 
 Gleichungen\index{mathematisch!Gleichung} \vref{eqn:e1} und \vref{eqn:e2} sehen kann -- konsultieren Sie hierzu bitte entsprechende Dokumentationen, 
