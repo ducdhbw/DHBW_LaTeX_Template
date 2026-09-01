@@ -24,7 +24,13 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \documentclass[fontsize=12pt,BCOR=5mm,DIV=12,parskip=half,listof=totoc,
+<<<<<<< HEAD
                paper=a4,toc=bibliography,pointlessnumbers]{scrreprt}
+=======
+               paper=a4,toc=bibliography,numbers=noenddot]{scrreprt}
+
+\usepackage[utf8]{inputenc}  % MUSS vor biblatex und csquotes geladen werden
+>>>>>>> 1c9163e803afe47f0f13d2e8978571fdf2d41651
 
 %%%%%%%%%%%%%
 %% ZITIERSTIL
@@ -58,6 +64,7 @@
 
 % Definitionen und Commands (nur die, die NICHT bereits in config.tex definiert sind)
 \newcommand{\indextype}{numeric}
+\newcommand{\position}{inline}
 \newcommand{\abs}{\par\vskip 0.2cm\goodbreak\noindent}
 \newcommand{\nl}{\par\noindent}
 \newcommand{\mcl}[1]{\mathcal{#1}}
@@ -236,4 +243,8 @@
 \printindex
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+<<<<<<< HEAD
 \end{document}
+=======
+\end{document}
+>>>>>>> 1c9163e803afe47f0f13d2e8978571fdf2d41651
