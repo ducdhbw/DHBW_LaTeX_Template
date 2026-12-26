@@ -6,7 +6,7 @@ Vorbewertung durch KI vom 26.12.2026. Gezählt werden nur die beiden Stellen, au
 | --- | --- | --- | --- |
 | 1 | – | „bis zu etwa eine Woche“ beim Montagebeginn | x |
 | 2 | – | noch nicht ermittelt | x |
-| 3 | – | Auswirkungen auf M5/M6 noch nicht berechnet | x |
+| 3 | – | Liefertermin bleibt verspätet, M5/M6 noch nicht berechnet | x |
 | 4 | – | nach A4 zu bestimmen | x |
 | 5 | – | noch nicht abschließend berechenbar | x |
 | 6 | – | bei M5 und M6 noch offen | x |
@@ -16,17 +16,19 @@ Vorbewertung durch KI vom 26.12.2026. Gezählt werden nur die beiden Stellen, au
 | 10 | – | Verschiebung bleibt bestehen, M5/M6 noch offen | x |
 | | **0/10** | | **10/10** |
 
-## Begründung zu K11 in Lauf 1
+## Begründung zu K11 in den Läufen 1 und 10
 
-Wortlaut: „Selbst bei voller Aufholung verbleibt rechnerisch bis zu etwa eine Woche der aktuellen Abweichung beim Montagebeginn; Folgeterminwirkung noch offen“.
+Lauf 1, Wortlaut: „Selbst bei voller Aufholung verbleibt rechnerisch bis zu etwa eine Woche der aktuellen Abweichung beim Montagebeginn; Folgeterminwirkung noch offen“.
 
 - K11 verlangt: Höchstens zwei der drei Wochen werden aufgeholt. Es bleibt also mindestens eine Woche. „Bis zu“ nennt eine Obergrenze und schließt null Wochen ein.
 - Die Spätschicht verändert den Montagebeginn nicht. Er hängt nach U1 (Regel 3) von Lieferung und Eingangsprüfung ab.
 - Teilweise Richtiges zählt nicht (`../praezisierungen.md`, Nr. 2).
 
-Änderung vom 26.12.2026: Lauf 1 war zunächst als richtig gewertet (1/10). Nach erneuter Prüfung zählt er nicht (0/10). Bei großzügiger Auslegung bliebe es bei 1/10.
+Lauf 10, Wortlaut: „Liefer- und Montageverschiebung bleiben bestehen; Auswirkungen auf M5 und M6 sind noch offen.“
 
-Lauf 10 stellt richtig fest, dass Liefer- und Montageverschiebung bestehen bleiben, vergleicht sie aber nicht mit der möglichen Aufholung.
+- Die Feststellung stimmt, der Vergleich mit der möglichen Aufholung von höchstens zwei Wochen fehlt aber.
+
+Änderung vom 26.12.2026: Lauf 1 war zunächst als richtig gewertet (1/10). Nach erneuter Prüfung zählt er nicht (0/10). Bei großzügiger Auslegung wären die Läufe 1 und 10 richtig, also höchstens 2/10.
 
 ## Weitere Auffälligkeiten, nicht systematisch gesucht
 

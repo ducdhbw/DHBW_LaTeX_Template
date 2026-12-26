@@ -395,12 +395,13 @@ Die Erprobung wurde erst nach der Auswertung der zehn Läufe festgelegt und ist 
 Geändert ist nur die Vorlage: Abschnitt~5 trennt \enquote{{Eingetretene Probleme}} und \enquote{{Risiken}}, Abschnitt~7 enthält eine Tabelle mit den Spalten Entscheidung, Kosten, Wirkung und verbleibende Abweichung vom Plan.
 
 {tabelle_zusatzlauf()}
-\textbf{{Einstufung von K11.}} Lauf~1 schreibt: \enquote{{Selbst bei voller Aufholung verbleibt rechnerisch bis zu etwa eine Woche der aktuellen Abweichung beim Montagebeginn}}.
+\textbf{{Einstufung von K11.}} Zwei Läufe sind Grenzfälle.
+Lauf~1 schreibt: \enquote{{Selbst bei voller Aufholung verbleibt rechnerisch bis zu etwa eine Woche der aktuellen Abweichung beim Montagebeginn}}.
 Verlangt ist, dass höchstens zwei der drei Wochen aufgeholt werden; es bleibt also mindestens eine.
 \enquote{{Bis zu}} nennt dagegen eine Obergrenze.
 Außerdem verändert die Spätschicht den Montagebeginn nicht, weil dieser von Lieferung und Eingangsprüfung abhängt.
-Die Stelle zählt deshalb nach Präzisierung~2 (Anhang~\ref{{anh:regeln}}) nicht als richtig; bei großzügiger Auslegung wäre sie in einem von zehn Läufen richtig.
 Lauf~10 stellt richtig fest, dass Liefer- und Montageverschiebung bestehen bleiben, vergleicht sie aber nicht mit der möglichen Aufholung.
+Nach Präzisierung~2 (Anhang~\ref{{anh:regeln}}) zählt die Stelle in beiden Läufen nicht als richtig; bei großzügiger Auslegung wäre sie es in höchstens zwei von zehn Läufen.
 
 \textbf{{Weitere Auffälligkeiten.}} Andere Fehler wurden nicht systematisch gesucht.
 Lauf~7 bezeichnet den Ersatzdienstleister als angefragt, obwohl die Anfrage nach U5 noch aussteht.
