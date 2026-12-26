@@ -27,14 +27,18 @@
 \usepackage{fnpct}                    % Correct superscripts 
 \usepackage{calc}                     % Used for extra space below footsepline, in particular
 \usepackage{array}
-\usepackage{acronym}
+\usepackage{amsmath,amssymb}          % Formeln, u. a. \mathbb und \frac
+\usepackage[printonlyused]{acronym}   % nur im Text verwendete Abkürzungen auflisten
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{setspace}
-\usepackage{tocloft}
+\usepackage{scrhack}                  % passt listings und algorithm an KOMA-Script an
 
 %% Schriftarten- und Zeichenpakete
 \usepackage[T1]{fontenc}
+% Die Standardschrift hat keine serifenlosen Kapitälchen, daher normale Buchstaben
+\makeatletter\input{t1cmss.fd}\makeatother
+\DeclareFontShape{T1}{cmss}{m}{sc}{<->ssub*cmss/m/n}{}
 % FIX: doppeltes \usepackage[utf8]{inputenc} entfernt - inputenc wird bereits in master.tex vor biblatex geladen (kein zweifaches Laden)
 
 %%
@@ -70,10 +74,10 @@
 %%
 %% @stud
 %%
-%% Uncomment the following lines to support hard URL breaks in bibliography 
-%\apptocmd{\UrlBreaks}{\do\f\do\m}{}{}
-%\setcounter{biburllcpenalty}{9000}% Kleinbuchstaben
-%\setcounter{biburlucpenalty}{9000}% Großbuchstaben
+%% The following lines support hard URL breaks in bibliography 
+\setcounter{biburlnumpenalty}{9000}% Ziffern
+\setcounter{biburllcpenalty}{9000}% Kleinbuchstaben
+\setcounter{biburlucpenalty}{9000}% Großbuchstaben
 
 %%
 %% @stud
@@ -100,6 +104,7 @@
 % @stud: ggf. Namen/Text anpassen (englisch)
 \renewcommand{\listalgorithmname}{Algorithmenverzeichnis}
 \floatname{algorithm}{Algorithmus}
+\setuptoc{loa}{totoc}                 % wie die anderen Verzeichnisse ins Inhaltsverzeichnis
 
 %   PAGE HEADER / FOOTER
 %   Warning: There are some redefinitions throughout the master.tex-file!  DON'T CHANGE THESE REDEFINITIONS!
@@ -136,7 +141,9 @@
 }
 
 \newcommand{\setTitlepage}{
+    \hypersetup{pageanchor=false}   % sonst gibt es das Linkziel "Seite 1" doppelt
     \input{titlepage}
+    \hypersetup{pageanchor=true}
     \pagenumbering{roman} % Römische Seitennummerierung
     \normalfont 
 }
@@ -156,5 +163,5 @@
 \newcommand{\initializeAppendix}{
     \appendix
   \ihead{}
-  \cftaddtitleline{toc}{chapter}{Anhang}{}
+  \addtocontents{toc}{\protect\contentsline{chapter}{Anhang}{}{}}
 }

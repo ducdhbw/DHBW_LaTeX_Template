@@ -104,7 +104,7 @@
 \Firma{<Ihre Firma>}
 \Kurs{<Ihr Kurs>}
 \Studienrichtung{<Ihre Studienrichtung>}
-\Matrikelnummer{<Ihre Martikelnummer>}
+\Matrikelnummer{<Ihre Matrikelnummer>}
 \Studiengangsleiter{<Ihr Studiengangsleiter>}
 \WissBetreuer{<Ihr(e) wissenschaftliche(r) Betreuer(in)>}
 \FirmenBetreuer{<Ihr(e) Firmenbetreuer(in)>}
@@ -136,7 +136,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%   KURZFASSUNG
+%   DANKSAGUNG
 %
 % @stud: acknowledge.tex bearbeiten
 %
@@ -154,21 +154,21 @@
 
 % Abbildungsverzeichnis
 \phantomsection
-\addcontentsline{toc}{chapter}{\listfigurename}
 \listoffigures
 \cleardoublepage
 
 %   Tabellenverzeichnis
 \phantomsection
-\addcontentsline{toc}{chapter}{\listtablename}
 \listoftables
 \cleardoublepage
 
 %   Listingsverzeichnis / Quelltextverzeichnis
+\phantomsection
 \lstlistoflistings
 \cleardoublepage
 
 % Algorithmenverzeichnis
+\phantomsection
 \listofalgorithms
 \cleardoublepage
 
@@ -235,6 +235,7 @@
 % INDEX
 % @stud: ggf. auskommentieren, wenn kein Index benötigt wird
 %
+\phantomsection
 \addcontentsline{toc}{chapter}{Index}
 \printindex
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

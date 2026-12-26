@@ -16,10 +16,10 @@ This GitHub repository provides instructions, best practices, and a __template__
 First, you need a working LaTeX installation. Please find an appropriate one for your operating system, e. g.
 
 * Windows, Mac, Linux: [TexLive](http://www.tug.org/texlive/) (included in most Linux distributions)
-* Windows: [MikTex](http://www.miktex.org)
+* Windows, Mac, Linux: [MiKTeX](https://miktex.org)
 * Mac: [MacTex](http://www.tug.org/mactex/index.html)
 
-Next, you need a LaTeX Editor. Any text editor (e.g. vi/vim, atom, sublime etc.) will do the job. However, there are some LaTeX editors which support writing LaTeX-domuments and which are tested with the template:
+Next, you need a LaTeX Editor. Any text editor (e.g. vi/vim, atom, sublime etc.) will do the job. However, there are some LaTeX editors which support writing LaTeX documents and which are tested with the template:
 
 * [TexStudio](http://www.texstudio.org) (platform independent, recommended)
 * [TexShop](http://pages.uoregon.edu/koch/texshop/) (Mac only)
@@ -30,17 +30,27 @@ Alternatively, you may choose the LyX graphical editor, which allows you to use 
 
 ### Template Installation
 
-Clone/download the template or the complete GitHup repository to your local environment and unpack it to a directory of your choice. 
+Clone/download the template or the complete GitHub repository to your local environment and unpack it to a directory of your choice. 
 
 **Important:** Instead of BibTeX, the template uses the newer BibLaTeX/Biber combination. Please adjust your LaTeX environment accordingly when you get strange errors referring to the bibliography, since most editors default to BibTeX.
 
+### Building the PDF
+
+Run the following command in the `LaTeX` directory:
+
+```
+latexmk -pdf master.tex
+```
+
+It calls pdfLaTeX, Biber and MakeIndex as often as needed and has been tested with MiKTeX. In VS Code, the extension *LaTeX Workshop* runs the same steps when you save a file.
+
 ## Explanation of the LaTeX template
 
-In the LaTeX directory, the file **`master.tex`** is the LaTeX root file which can be compiled directly. All other `.tex`-files are incuded there. 
+In the LaTeX directory, the file **`master.tex`** is the LaTeX root file which can be compiled directly. All other `.tex`-files are included there. 
 
 The template files are commented in detail. Moreover, there is an instruction document **`anleitung.tex`** (in German) which explains the basic usage of the template.
 
-Read the comments in all the `.tex`-files carefully, since you'll likely need to modify configurations and content, e.g. for disabling unused parts like the *List of Algorithms* etc. The file **`config.tex`** includes relevant packages and provides a great portion of configuration settings. Nearly every property or characteristic can be configured/modified/addee here, beginning from page layout, header and footer, citation style etc. *If needed read the LaTeX package documentations at [CTAN](http://www.ctan.org)!*
+Read the comments in all the `.tex`-files carefully, since you'll likely need to modify configurations and content, e.g. for disabling unused parts like the *List of Algorithms* etc. The file **`config.tex`** includes relevant packages and provides a great portion of configuration settings. Nearly every property or characteristic can be configured/modified/added here, beginning from page layout, header and footer, citation style etc. *If needed read the LaTeX package documentations at [CTAN](http://www.ctan.org)!*
 
 Adapt in the `.tex`-files, in particular in `master.tex` and `config.tex`, especially all parts which are marked with **`@stud`**.
 
@@ -48,7 +58,7 @@ Citation examples are included in the file **`bibliography.bib`** -- articles, b
 
 Acronyms will be maintained in file **`acronyms.tex`**.
 
-The acronyms list will then be generated automatically from this file upon compilation with LaTeX. Also lists of figures, tables, coding sections, algorithms will be generated automaticvally during LaTeX compilation if these items are properly captioned in the running text of your thesis -- see LaTeX instructions for details. 
+The acronyms list will then be generated automatically from this file upon compilation with LaTeX. Also lists of figures, tables, coding sections, algorithms will be generated automatically during LaTeX compilation if these items are properly captioned in the running text of your thesis -- see LaTeX instructions for details. 
 
 The GitHub bundle contains sample chapter and appendix files which may be adapted or extended. Additional chapter and appendix files can be provided and included in the `master.tex` file.
 

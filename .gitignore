@@ -28,3 +28,6 @@
 *.synctex(busy)
 *.synctex.gz
 !**/img/*.pdf
+*.ind
+*.ilg
+.DS_Store

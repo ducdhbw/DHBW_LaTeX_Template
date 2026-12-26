@@ -18,7 +18,7 @@ Die Vorlage beinhaltet die folgenden, in Tabelle \vref{tab:dateien} aufgelistete
     \texttt{anleitung.tex} & Diese Anleitung\\ 
     \texttt{bibliography.bib}&  Die Literaturdatenbank -- hier können Sie die verwendete Literatur einpflegen.\\
     \texttt{ewerkl.tex} & Ehrenwörtliche Erklärung. \textbf{Bitte Anpassen!}\\
-    \texttt{appendix.tex} & Anhang bzw. Anhänge \\\bottomrule
+    \texttt{appendix1.tex} ff. & Anhang bzw. Anhänge \\\bottomrule
 \end{tabular}
 \caption{\label{tab:dateien}Übersicht über die Dateien der Vorlage}
 \end{table}
@@ -34,7 +34,7 @@ Es werden -- unter anderem -- die folgenden Zusatzpakete von dieser Vorlage eing
     \item \texttt{varioref} für einfaches Referenzieren 
     \item \texttt{listings} für schöne Quelltexte
     \item \texttt{algorithm} für schöne Algorithmen
-    \item \texttt{bibltatex} und \texttt{biber} für die Erstellung des Literaturverzeichnisses.
+    \item \texttt{biblatex} und \texttt{biber} für die Erstellung des Literaturverzeichnisses.
 \end{itemize}
 Alle Konfigurationen dieser Vorlage\index{Vorlage} können in der Datei \texttt{config.tex} eingesehen und ggf. verändert werden. Bitte schauen Sie sich die entsprechenden Dokumentationen 
 der Pakete an (\url{https://www.ctan.org}), um deren Verwendung und Möglichkeiten jenseits der hier gezeigten Beispiele zu erlernen.
@@ -48,8 +48,8 @@ Für die Einbindung des Literaturverzeichnisses\index{Literaturverzeichnis} wird
 
 \section{Verwendung von Akronymen}
 Akronyme\index{Akronym} müssen in der Datei \texttt{acronyms.tex} definiert werden (schauen Sie sich hierzu bitte die entsprechende 
-Paket-Dokumentation an!). Ein definiertes Akronym kann dann mit dem Befehl \texttt{\textbackslash ac} verwenden, so wird 
-z.\,B. \texttt{\textbackslash ac\{DHBW\}} zu \ac{DHBW}. Im weiteren Verlauf wird das Acronym dann nur noch in der Kurzform 
+Paket-Dokumentation an!). Ein definiertes Akronym kann dann mit dem Befehl \texttt{\textbackslash ac} verwendet werden, so wird 
+z.\,B. \texttt{\textbackslash ac\{DHBW\}} zu \ac{DHBW}. Im weiteren Verlauf wird das Akronym dann nur noch in der Kurzform 
 dargestellt: \ac{DHBW}. Die Aufnahme eines verwendeten Akronyms in das Abkürzungsverzeichnis erfolgt automatisch 
 \autocite[Vgl.][S. 77ff]{TestOnlineQuelle}, \autocite[Vgl.][S. 42]{ME12}. 
 
@@ -58,10 +58,10 @@ Mit dem Befehl \texttt{\textbackslash cite} kann zitiert werden. Z.\,B. so: \cit
 oder \cite[S.~18ff]{ME12} oder \cite{ME12}. Sollen mehrere Referenzen auf einmal gesetzt werden, können Sie dies mit dem 
 Befehl \texttt{\textbackslash cites} oder zum Teil wieder mit 
 \texttt{\textbackslash cite} erreichen. Z.\,B. so: \cites[Vgl.][S. 10]{ME12}[Vgl.][S. 100]{TD15}  
-oder Vgl.~\cite{ME12, TD15} oder oder \cite{ME12, TD15}. Die Übernahme der Quellen in das Literaturverzeichnis erfolgt automatisch. 
+oder Vgl.~\cite{ME12, TD15} oder \cite{ME12, TD15}. Die Übernahme der Quellen in das Literaturverzeichnis erfolgt automatisch. 
 Ein Beispiel für eine Online-Quelle ist ebenfalls enthalten \cite{TestOnlineQuelle}.
 
-Wird \texttt{cite} oder \texttt{cite} konsequent verwendet, kann in der Datei \texttt{config.tex} der Zitierstil\index{Zitierstil} umgeschaltet 
+Wird \texttt{cite} oder \texttt{cites} konsequent verwendet, kann in der Datei \texttt{master.tex} der Zitierstil\index{Zitierstil} umgeschaltet 
 werden, ohne dass im Text Veränderungen vorgenommen werden müssen. Vorkonfigurierte Stile sind Numerisch (numeric), 
 Alphabetisch (alphabetic), IEEE (ieee), Harvard (apa), Chicago (authoryear), etc.~entweder im Text (inline) oder als Fußnoten 
 (footnote). Im vorliegenden Text wird der Stil (\indextype)/(\position) verwendet.
@@ -70,7 +70,7 @@ Auch mit dem Befehl \texttt{\textbackslash autocite} kann zitiert werden. Z.\,B.
 oder Vgl.~\autocite[S.~18ff]{ME12} oder \autocite[S.~18ff]{ME12} oder \autocite{ME12}{.} Sollen mehrere Referenzen auf einmal 
 gesetzt werden, können Sie dies mit dem Befehl \texttt{\textbackslash autocites} erreichen. Z.\,B. so:
 \autocites[Vgl.][S. 10]{ME12}[][S. 100]{TD15}. Wird \texttt{autocite} konsequent verwendet, kann in der Datei 
-\texttt{config.tex} der Zitierstil umgeschaltet werden, ohne dass im Text Veränderungen vorgenommen werden müssen. 
+\texttt{master.tex} der Zitierstil umgeschaltet werden, ohne dass im Text Veränderungen vorgenommen werden müssen. 
 
 Soll einer Abbildung eine Quellenangabe zugefügt werden, bietet es sich an, diese direkt in der jeweiligen Abbildungsbeschriftung zu hinterlegen. Hierfür kann der Befehl \texttt{\textbackslash cite} verwendet werden, um eine ungewollte Fußnote zu vermeiden. Ein Beispiel ist in Abbildung 
 \vref{fig:test} zu sehen. 
@@ -99,10 +99,10 @@ sogenannte \textit{Floating Objects}, d.\,h. \LaTeX\ setzt diese Objekte an Posi
 vorkommen, dass Tabellen oder Abbildungen auf einer anderen Seite erscheinen, die dann referenziert werden müssen. Hier ein Beispiel dafür: 
 
 In Tabelle \vref{tab:tabelle1} ist eine Tabelle abgebildet, die mit dem Befehl \texttt{\textbackslash vref} referenziert wurde. 
-Gleiches kann man auch mit Abbildungen machen, wie z.\,B. mit der Abbildung \vref{fig:test}. \LaTeX~ kümmert sich darum, 
+Gleiches kann man auch mit Abbildungen machen, wie z.\,B. mit der Abbildung \vref{fig:test}. \LaTeX{} kümmert sich darum, 
 wo die Abbildungen gesetzt werden und passt den Text der Referenz entsprechend an. Soll nur die Nummerierung in den Text geschrieben werden, 
 dann kann auch der Befehl \texttt{\textbackslash ref} verwendet werden. Abbildungen sollten -- falls möglich -- als Vektor-PDF eingebunden 
-werden, da die diese dann beliebig skalieren können.
+werden, da sich diese dann beliebig skalieren lassen.
 
 \lipsum[1]
 \begin{table}
@@ -121,16 +121,16 @@ werden, da die diese dann beliebig skalieren können.
     \centering 
     \includegraphics[scale=0.16]{\imagedir/CRISP-DM.png}
     \captionsetup{format=hang}
-    \caption[Optionaler Kurztitel für das Abbildunggsverzeichnis]{\label{fig:test}Demo-Abbildung, um zu verdeutlichen, wie gleitende Objekte 
+    \caption[Optionaler Kurztitel für das Abbildungsverzeichnis]{\label{fig:test}Demo-Abbildung, um zu verdeutlichen, wie gleitende Objekte 
         gesetzt werden und wie entsprechend die Quelle zitiert wird. \\Quelle: \cite[][S. 223]{TD15}}
 \end{figure}
     
 \subsection{Mathematische Formeln}
-Auch\index{mathematisch!Formel} mathematische Ausdrücke\index{mathematisch!Ausdruck} können mit \LaTeX~ sehr gut gesetzt werden, wie man anhand der 
+Auch\index{mathematisch!Formel} mathematische Ausdrücke\index{mathematisch!Ausdruck} können mit \LaTeX{} sehr gut gesetzt werden, wie man anhand der 
 Gleichungen\index{mathematisch!Gleichung} \vref{eqn:e1} und \vref{eqn:e2} sehen kann -- konsultieren Sie hierzu bitte entsprechende Dokumentationen, 
 die Online zur Verfügung stehen.
 \begin{equation}
-\left|{1\over N}\sum_{n=1}^N \gamma(u_n)-{1\over 2\pi}\int_0^{2\pi}\gamma(t){\rm d}t\right| \le {\varepsilon\over 3}.\\
+\left|\frac{1}{N}\sum_{n=1}^N \gamma(u_n)-\frac{1}{2\pi}\int_0^{2\pi}\gamma(t)\,\mathrm{d}t\right| \le \frac{\varepsilon}{3}.
 \label{eqn:e1}
 \end{equation}
 
