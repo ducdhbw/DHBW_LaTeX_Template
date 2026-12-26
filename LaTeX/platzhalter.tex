@@ -10,7 +10,7 @@
 %   \messwert{Name}{Wert}           Messwert festlegen, leer = noch nicht gemessen
 %   \wert[Stellen]{Rechnung}{Text}  Ergebnis der Rechnung oder \offen{Text}
 %   \fall{Rechnung}{>0}{<0}{=0}{Text}  Textbaustein je nach Vorzeichen
-%                                   oder \offen{Text}
+%                                   oder \offen{Text}; leerer Text = keine Ausgabe
 %
 %   Wie viele Platzhalter noch offen sind, steht am Ende von master.log.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -35,9 +35,12 @@
 \newcolumntype{Z}{>{\raggedright\arraybackslash}X}
 \setlength{\aboverulesep}{1.5pt}
 \setlength{\belowrulesep}{2.5pt}
+\renewcommand{\arraystretch}{1.12}
 
 % Anhang: Zwischentitel in abgedruckten Unterlagen und enge Listen
-\newcommand{\anhangtitel}[1]{\par\medskip{\bfseries #1\par}\nopagebreak\smallskip}
+% Überschrift in den Anhängen, bleibt mit dem folgenden Text auf einer Seite
+\newcommand{\anhangtitel}[1]{\par\vskip0pt plus 4\baselineskip\penalty-150\vskip0pt plus -4\baselineskip
+  \medskip{\bfseries #1\par}\nopagebreak\smallskip\csname @beginparpenalty\endcsname=10000 }
 \newcommand{\engeliste}{\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}}
 
 \newcommand{\eigenedarstellung}{\par\vspace{2pt}{\small Quelle: eigene Darstellung}}
@@ -96,7 +99,7 @@
     \fp_compare:nTF { \l_pa_ergebnis_fp = \l_pa_ergebnis_fp }
       {
         \tl_set:Nx \l_pa_ausgabe_tl
-          { \fp_to_decimal:n { round ( \l_pa_ergebnis_fp , #1 ) } }
+          { \fp_to_decimal:n { round ( \l_pa_ergebnis_fp , #1 , 1 ) } }
         \int_compare:nNnT {#1} > { 0 }
           {
             \tl_if_in:NnF \l_pa_ausgabe_tl { . }
@@ -106,7 +109,7 @@
         \tl_replace_all:Nnn \l_pa_ausgabe_tl { - } { \textminus }
         \tl_use:N \l_pa_ausgabe_tl
       }
-      { \offen {#3} }
+      { \tl_if_blank:nF {#3} { \offen {#3} } }
   }
 
 \NewDocumentCommand \fall { m +m +m +m m }
@@ -118,7 +121,7 @@
           {#2}
           { \fp_compare:nNnTF { \l_pa_ergebnis_fp } < { 0 } {#3} {#4} }
       }
-      { \offen {#5} }
+      { \tl_if_blank:nTF {#5} { \mode_if_horizontal:T { \unskip } } { \offen {#5} } }
   }
 \ExplSyntaxOff
 

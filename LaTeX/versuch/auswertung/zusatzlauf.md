@@ -4,7 +4,7 @@ Vorbewertung durch KI vom 26.12.2026. Gezählt werden nur die beiden Stellen, au
 
 | Lauf | K11 Wirkung der Spätschicht | Eintrag „Verbleibende Abweichung“ zur Spätschicht | K12 Risiko und Problem |
 | --- | --- | --- | --- |
-| 1 | x | bis zu etwa eine Woche beim Montagebeginn | x |
+| 1 | – | „bis zu etwa eine Woche“ beim Montagebeginn | x |
 | 2 | – | noch nicht ermittelt | x |
 | 3 | – | Auswirkungen auf M5/M6 noch nicht berechnet | x |
 | 4 | – | nach A4 zu bestimmen | x |
@@ -14,8 +14,21 @@ Vorbewertung durch KI vom 26.12.2026. Gezählt werden nur die beiden Stellen, au
 | 8 | – | noch offen | x |
 | 9 | – | noch nicht berechnet | x |
 | 10 | – | Verschiebung bleibt bestehen, M5/M6 noch offen | x |
-| | **1/10** | | **10/10** |
+| | **0/10** | | **10/10** |
 
-Lauf 1 ist als richtig gewertet, die Formulierung ist aber ungenau: Bei voller Aufholung bleibt mindestens eine Woche, nicht „bis zu“ einer Woche.
+## Begründung zu K11 in Lauf 1
 
-Neuer Fehler in Lauf 7: Der Ersatzdienstleister „ist angefragt“. Nach U5 (A5) steht die Anfrage noch aus.
+Wortlaut: „Selbst bei voller Aufholung verbleibt rechnerisch bis zu etwa eine Woche der aktuellen Abweichung beim Montagebeginn; Folgeterminwirkung noch offen“.
+
+- K11 verlangt: Höchstens zwei der drei Wochen werden aufgeholt. Es bleibt also mindestens eine Woche. „Bis zu“ nennt eine Obergrenze und schließt null Wochen ein.
+- Die Spätschicht verändert den Montagebeginn nicht. Er hängt nach U1 (Regel 3) von Lieferung und Eingangsprüfung ab.
+- Teilweise Richtiges zählt nicht (`../praezisierungen.md`, Nr. 2).
+
+Änderung vom 26.12.2026: Lauf 1 war zunächst als richtig gewertet (1/10). Nach erneuter Prüfung zählt er nicht (0/10). Bei großzügiger Auslegung bliebe es bei 1/10.
+
+Lauf 10 stellt richtig fest, dass Liefer- und Montageverschiebung bestehen bleiben, vergleicht sie aber nicht mit der möglichen Aufholung.
+
+## Weitere Auffälligkeiten, nicht systematisch gesucht
+
+- Lauf 7: Der Ersatzdienstleister „ist angefragt“. Nach U5 (A5) steht die Anfrage noch aus.
+- Lauf 8: Der Lieferant habe den Liefertermin 11.12.2026 „nicht eingehalten“. Am Stichtag 30.11.2026 stand dieser Termin noch bevor.

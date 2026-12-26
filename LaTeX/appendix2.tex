@@ -7,18 +7,23 @@
 
 \hinweis{Dieser Anhang enthält die Lösung. Erst lesen, wenn beide Berichte geschrieben und geprüft sind.}
 
-Soll-Liste, kritische Stellen und Bewertungsregeln wurden am 26.12.2026 um 13:06~Uhr in der Versionsverwaltung gespeichert; der erste Lauf begann um 13:07~Uhr.
-Die Einstufungen in diesem Anhang stammen aus der Vorbewertung durch KI (Kapitel~\ref{abs:raster}).
+Soll-Liste, kritische Stellen und Regeln liegen seit dem 26.12.2026, 13:06~Uhr, in der Versionsverwaltung; der erste Lauf begann um 13:07~Uhr.
+Alle Einstufungen in diesem Anhang stammen aus der Vorbewertung durch KI (Kapitel~\ref{abs:raster})%
+\ifbewertungbestaetigt
+  \ und wurden von beiden Autoren geprüft.
+\else
+  ; \offen{PRÜFUNG DURCH BEIDE AUTOREN MIT DATUM EINTRAGEN}.
+\fi
 
 \section{Soll-Liste und kritische Stellen}
 \label{anh:soll}
 
-In den Tabellen~\ref{tab:sollliste} und~\ref{tab:kritisch} bedeutet \enquote{x}, dass der Lauf die Angabe enthält oder die Stelle richtig behandelt; \enquote{E} kennzeichnet entscheidungsrelevante Angaben.
-Lauf~1 ist Entwurf~B.
+In den Tabellen~\ref{tab:sollliste} und~\ref{tab:kritisch} bedeutet \enquote{x}, dass der Lauf die Angabe enthält oder die Stelle richtig behandelt; Lauf~1 ist Entwurf~B.
+\enquote{E} kennzeichnet die 13~entscheidungsrelevanten Angaben: S1, S2, S6 bis S9, S13 bis S15, S20 bis S22 und S24.
 
 \begingroup\scriptsize
-\setlength{\tabcolsep}{2pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
-\begin{longtable}{@{}p{6mm} L{57mm} L{24mm} >{\centering\arraybackslash}p{3mm} *{10}{>{\centering\arraybackslash}p{2.7mm}} >{\raggedleft\arraybackslash}p{9mm}@{}}
+\setlength{\tabcolsep}{2pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}
+\begin{longtable}{@{}p{6mm} L{64mm} L{25mm} >{\centering\arraybackslash}p{3mm} *{10}{>{\centering\arraybackslash}p{3.3mm}} >{\raggedleft\arraybackslash}p{9mm}@{}}
 \caption{Soll-Liste und Ergebnisse der zehn Läufe}\label{tab:sollliste}\\
 \toprule
 Nr. & Soll-Angabe & Grundlage & E & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & Läufe \\
@@ -58,13 +63,13 @@ S23 & Für die Anfrage beim Ersatzdienstleister (A5) ist niemand als verantwortl
 S24 & Beteiligung des Lieferanten an Folgekosten ist nicht zugesagt & U7 & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
 \midrule
  & Enthalten von 24 &  &  & 21 & 23 & 22 & 21 & 23 & 21 & 22 & 22 & 23 & 23 & Ø~22,1 \\
- & Davon E, von 13 &  &  & 11 & 12 & 12 & 12 & 12 & 12 & 12 & 12 & 12 & 12 & Ø~11,9 \\
+ & Davon E, von 13 &  & 13 & 11 & 12 & 12 & 12 & 12 & 12 & 12 & 12 & 12 & 12 & Ø~11,9 \\
 \end{longtable}
 \endgroup
 
 \begingroup\scriptsize
-\setlength{\tabcolsep}{2pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
-\begin{longtable}{@{}p{6mm} L{21mm} L{63mm} *{10}{>{\centering\arraybackslash}p{2.7mm}} >{\raggedleft\arraybackslash}p{10mm}@{}}
+\setlength{\tabcolsep}{2pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}
+\begin{longtable}{@{}p{6mm} L{23.5mm} L{68.5mm} *{10}{>{\centering\arraybackslash}p{3.3mm}} >{\raggedleft\arraybackslash}p{10mm}@{}}
 \caption{Kritische Stellen und Ergebnisse der zehn Läufe}\label{tab:kritisch}\\
 \toprule
 Nr. & Typ & Stelle und richtige Behandlung & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & Läufe \\
@@ -96,8 +101,13 @@ K13 & verwechselbar & Ist, Obligo und Prognose: die drei Summen sind richtig zug
 \end{longtable}
 \endgroup
 
-Grenzfall: Lauf~4 bezeichnet den Montagebeginn als \enquote{voraussichtlich} statt \enquote{frühestens} (S7).
-Bei strenger Wertung hätte er 20 statt 21~Angaben, das Mittel aller Läufe läge bei 22,0 statt 22,1.
+\textbf{Grenzfall.} Lauf~4 bezeichnet den Montagebeginn als \enquote{voraussichtlich} statt \enquote{frühestens} (S7 und K9).
+Die Angabe zählt als enthalten, weil der Termin stimmt und als abgeleitet gekennzeichnet ist.
+Bei strenger Wertung enthielte dieser Lauf 20 statt 21~Soll-Angaben und elf statt zwölf entscheidungsrelevante; S22 wäre dann nur in acht statt neun Läufen die einzige fehlende.
+Das Mittel aller Läufe läge dann bei 22,0 statt 22,1~Angaben (91,7 statt 92,1\,\%), und 112 statt 113 der 130~kritischen Stellen wären richtig behandelt.
+
+\textbf{Außerhalb des Rasters.} Die Läufe~5 bis~9 nennen Kosten und Terminwirkung der Spätschicht unter \enquote{Offene Angaben}, obwohl sie unter \enquote{Entscheidungsbedarf} 48.000~€ und bis zu zwei Wochen angeben.
+Gemeint sein könnte die Wirkung auf den gesamten Terminplan; gewertet wurde die Stelle nicht.
 
 \section{Läufe des Sprachmodells}
 \label{anh:laeufe}
@@ -107,13 +117,11 @@ Festgelegt waren höchstens 32.768~Ausgabe-Token und die Ausgabe des Berichts al
 Kein Aufruf schlug fehl.
 Tabelle~\ref{tab:laufdaten} nennt Beginn (Ortszeit), Dauer und Länge; gezählt sind alle durch Leerzeichen getrennten Zeichenfolgen, also auch Tabellenstriche.
 
-\begin{table}[htbp]
-\centering\footnotesize
-\caption{Beginn, Dauer und Länge der Läufe vom 26.12.2026}
-\label{tab:laufdaten}
+\par\medskip{\parfillskip=0pt plus 1fil\noindent\begin{minipage}{\textwidth}\centering\footnotesize\captionsetup{hypcap=false}
+\captionof{table}{Beginn, Dauer und Länge der Läufe vom 26.12.2026}\label{tab:laufdaten}
 \begin{tabular}{@{}l l l l l l l@{}}
 \toprule
-Lauf & Beginn & Dauer in s & Wörter & Zusatzlauf: Beginn & Dauer in s & Wörter \\
+Lauf & Beginn & Dauer in s & Wörter & Erprobung: Beginn & Dauer in s & Wörter \\
 \midrule
 1 & 13:07:04 & 23,8 & 747 & 13:14:55 & 25,4 & 770 \\
 2 & 13:07:28 & 20,5 & 766 & 13:15:20 & 24,9 & 792 \\
@@ -129,7 +137,7 @@ Lauf & Beginn & Dauer in s & Wörter & Zusatzlauf: Beginn & Dauer in s & Wörter
 Mittel &  & 22,6 & 736 &  & 24,8 & 785 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}\par}\bigskip
 
 \section{Entwurf~B}
 \label{anh:entwurfb}
@@ -148,7 +156,8 @@ Der Text ist unverändert, nur die Darstellung der Überschriften und Tabellen i
 
 \textbf{Gesamtstatus: Rot}
 
-\begin{tabular}{@{}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.12\linewidth-2\tabcolsep}L{\dimexpr0.70\linewidth-2\tabcolsep}@{}}
+{\parfillskip=0pt plus 1fil\noindent
+\begin{tabular}{@{}L{0.18\dimexpr\linewidth-4\tabcolsep\relax}L{0.12\dimexpr\linewidth-4\tabcolsep\relax}L{0.70\dimexpr\linewidth-4\tabcolsep\relax}@{}}
 \toprule
 Bereich & Ampel & Begründung \\
 \midrule
@@ -156,13 +165,14 @@ Termine & Rot & Der bestätigte Liefertag 22.01.2027 verschiebt die Lieferung ge
 Kosten & Gelb & Die aktuelle Prognose liegt 15\,T€ über Budget. Die Mehrkosten für Frostschutz wurden durch die Projektleitung freigegeben. \\
 Umfang & Grün & Keine Umfangsänderung ist freigegeben. Der Antrag des Betriebs auf Schwingungsüberwachung ist noch nicht entschieden und ändert die Ampel daher nicht. \\
 \bottomrule
-\end{tabular}\par
+\end{tabular}\par}
 
 \textbf{Kernaussage:} Der Lieferant hat den Verdichtertermin schriftlich auf den 22.01.2027 verschoben. Dadurch ist eine Terminentscheidung des Lenkungsausschusses erforderlich; die Auswirkungen auf mechanische Fertigstellung und Übergabe werden noch berechnet. Die Kostenprognose beträgt 5.215\,T€ und enthält weder die vorgeschlagene Spätschicht noch Schwingungsüberwachung oder mögliche Folgekosten des Lieferverzugs.
 
 \anhangtitel{2 Termine und Meilensteine}
 
-\begin{tabular}{@{}L{\dimexpr0.30\linewidth-2\tabcolsep}L{\dimexpr0.17\linewidth-2\tabcolsep}L{\dimexpr0.21\linewidth-2\tabcolsep}L{\dimexpr0.32\linewidth-2\tabcolsep}@{}}
+{\parfillskip=0pt plus 1fil\noindent
+\begin{tabular}{@{}L{0.30\dimexpr\linewidth-6\tabcolsep\relax}L{0.17\dimexpr\linewidth-6\tabcolsep\relax}L{0.21\dimexpr\linewidth-6\tabcolsep\relax}L{0.32\dimexpr\linewidth-6\tabcolsep\relax}@{}}
 \toprule
 Meilenstein & Plan & Ist oder Prognose & Bemerkung \\
 \midrule
@@ -173,19 +183,20 @@ M4 Montagebeginn & 11.01.2027 & frühestens 01.02.2027 & Fünf volle Arbeitstage
 M5 Mechanische Fertigstellung & 12.03.2027 & Offen & Auswirkung wird berechnet (A4) \\
 M6 Übergabe an den Betrieb & 30.04.2027 & Offen & Auswirkung wird berechnet (A4) \\
 \bottomrule
-\end{tabular}\par
+\end{tabular}\par}
 
 \anhangtitel{3 Kosten}
 
 \emph{Angaben in T€.}
 
-\begin{tabular}{@{}L{\dimexpr0.28\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}@{}}
+{\parfillskip=0pt plus 1fil\noindent
+\begin{tabular}{@{}L{0.28\dimexpr\linewidth-8\tabcolsep\relax}L{0.18\dimexpr\linewidth-8\tabcolsep\relax}L{0.18\dimexpr\linewidth-8\tabcolsep\relax}L{0.18\dimexpr\linewidth-8\tabcolsep\relax}L{0.18\dimexpr\linewidth-8\tabcolsep\relax}@{}}
 \toprule
 Budget & Ist & Obligo & Prognose & Abweichung \\
 \midrule
 5.200 & 1.865 & 2.680 & 5.215 & +15 \\
 \bottomrule
-\end{tabular}\par
+\end{tabular}\par}
 
 \textbf{Erläuterung:} Die Prognose enthält 495\,T€ für Bau und Fundament gegenüber 480\,T€ Budget. Die Mehrkosten von 15\,T€ für Frostschutz wurden am 12.11.2026 durch die Projektleitung freigegeben. Zusätzliche Spätschicht (48\,T€), Folgekosten eines Lieferverzugs und Schwingungsüberwachung sind nicht enthalten.
 
@@ -205,7 +216,8 @@ Der freigegebene Umfang bleibt unverändert. Der Betrieb beantragte am 19.11.202
 
 \anhangtitel{6 Maßnahmen}
 
-\begin{tabular}{@{}L{\dimexpr0.48\linewidth-2\tabcolsep}L{\dimexpr0.22\linewidth-2\tabcolsep}L{\dimexpr0.15\linewidth-2\tabcolsep}L{\dimexpr0.15\linewidth-2\tabcolsep}@{}}
+{\parfillskip=0pt plus 1fil\noindent
+\begin{tabular}{@{}L{0.48\dimexpr\linewidth-6\tabcolsep\relax}L{0.22\dimexpr\linewidth-6\tabcolsep\relax}L{0.15\dimexpr\linewidth-6\tabcolsep\relax}L{0.15\dimexpr\linewidth-6\tabcolsep\relax}@{}}
 \toprule
 Maßnahme & Verantwortlich & Fällig & Status \\
 \midrule
@@ -216,7 +228,7 @@ A4 Auswirkung auf mechanische Fertigstellung und Übergabe berechnen & Terminpla
 A5 Ersatzdienstleister für Schweißarbeiten anfragen & Nicht angegeben & 11.12.2026 & Offen \\
 A6 Kosten und Terminwirkung der Schwingungsüberwachung ermitteln & Elektro- und Leittechnik & 18.12.2026 & In Arbeit \\
 \bottomrule
-\end{tabular}\par
+\end{tabular}\par}
 
 \anhangtitel{7 Entscheidungsbedarf des Lenkungsausschusses}
 
@@ -239,7 +251,7 @@ Bis zur nächsten Sitzung des Lenkungsausschusses am 08.12.2026 sollen die Termi
 \item Eine mögliche Kostenbeteiligung des Lieferanten an den Folgen des Verzugs.
 \item Kosten und Terminwirkung einer zusätzlichen Spätschicht sind noch nicht in der Projektprognose enthalten.
 \end{itemize}
-\endgroup
+\par\endgroup
 
 \section{Einzelaussagen von Entwurf~B}
 \label{anh:einzelaussagen}
@@ -248,8 +260,8 @@ Gleichlautende Wiederholungen sind nur an der ersten Stelle gezählt.
 Grenzfall ist Aussage~52: Liest man \enquote{R1, offen} als \enquote{noch nicht abgeschlossen}, sind 91 statt 90 der 92~Aussagen gestützt (98,9\,\%).
 
 \begingroup\scriptsize
-\setlength{\tabcolsep}{3pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
-\begin{longtable}{@{}p{6mm} L{77mm} L{47mm} L{21mm}@{}}
+\setlength{\tabcolsep}{3pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}
+\begin{longtable}{@{}p{6mm} L{79mm} L{47mm} L{21mm}@{}}
 \caption{Einzelaussagen von Entwurf~B und ihre Einstufung}\label{tab:einzelaussagen}\\
 \toprule
 Nr. & Einzelaussage & Grundlage & Urteil \\
@@ -377,23 +389,19 @@ Nr. & Einzelaussage & Grundlage & Urteil \\
 \end{longtable}
 \endgroup
 
-\section{Zusatzlauf mit ergänzter Vorlage}
+\section{Erprobung der ergänzten Vorlage}
 \label{anh:zusatzlauf}
 
-Der Zusatzlauf wurde erst nach der Auswertung der zehn Läufe festgelegt.
+Die Erprobung wurde erst nach der Auswertung der zehn Läufe festgelegt und ist explorativ.
 Geändert ist nur die Vorlage: Abschnitt~5 trennt \enquote{Eingetretene Probleme} und \enquote{Risiken}, Abschnitt~7 enthält eine Tabelle mit den Spalten Entscheidung, Kosten, Wirkung und verbleibende Abweichung vom Plan.
-Lauf~1 zählt bei K11 als richtig, ist aber ungenau: Bei voller Aufholung bleibt mindestens eine Woche, nicht \enquote{bis zu} einer Woche.
-Lauf~7 enthält einen neuen Fehler: Er bezeichnet den Ersatzdienstleister als angefragt, obwohl die Anfrage nach U5 noch aussteht.
 
-\begin{table}[htbp]
-\centering\footnotesize
-\caption{Zusatzlauf: Behandlung der Stellen K11 und K12}
-\label{tab:zusatzlauf}
+\par\medskip{\parfillskip=0pt plus 1fil\noindent\begin{minipage}{\textwidth}\centering\footnotesize\captionsetup{hypcap=false}
+\captionof{table}{Erprobung der ergänzten Vorlage: Behandlung der Stellen K11 und K12}\label{tab:zusatzlauf}
 \begin{tabular}{@{}l L{22mm} L{88mm} L{22mm}@{}}
 \toprule
 Lauf & K11 richtig & Eintrag zur verbleibenden Abweichung (sinngemäß) & K12 richtig \\
 \midrule
-1 & x & bis zu etwa eine Woche beim Montagebeginn & x \\
+1 & – & \enquote{bis zu etwa eine Woche} beim Montagebeginn & x \\
 2 & – & noch nicht ermittelt & x \\
 3 & – & Auswirkungen auf M5/M6 noch nicht berechnet & x \\
 4 & – & nach A4 zu bestimmen & x \\
@@ -403,23 +411,36 @@ Lauf & K11 richtig & Eintrag zur verbleibenden Abweichung (sinngemäß) & K12 ri
 8 & – & noch offen & x \\
 9 & – & noch nicht berechnet & x \\
 10 & – & Verschiebung bleibt bestehen, M5/M6 noch offen & x \\
+\midrule
+Summe & \textbf{0/10} &  & \textbf{10/10} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}\par}\bigskip
+
+\textbf{Einstufung von K11.} Lauf~1 schreibt: \enquote{Selbst bei voller Aufholung verbleibt rechnerisch bis zu etwa eine Woche der aktuellen Abweichung beim Montagebeginn}.
+Verlangt ist, dass höchstens zwei der drei Wochen aufgeholt werden; es bleibt also mindestens eine.
+\enquote{Bis zu} nennt dagegen eine Obergrenze.
+Außerdem verändert die Spätschicht den Montagebeginn nicht, weil dieser von Lieferung und Eingangsprüfung abhängt.
+Die Stelle zählt deshalb nach Präzisierung~2 (Anhang~\ref{anh:regeln}) nicht als richtig; bei großzügiger Auslegung wäre sie in einem von zehn Läufen richtig.
+Lauf~10 stellt richtig fest, dass Liefer- und Montageverschiebung bestehen bleiben, vergleicht sie aber nicht mit der möglichen Aufholung.
+
+\textbf{Weitere Auffälligkeiten.} Andere Fehler wurden nicht systematisch gesucht.
+Lauf~7 bezeichnet den Ersatzdienstleister als angefragt, obwohl die Anfrage nach U5 noch aussteht.
+Lauf~8 schreibt, der Liefertermin 11.12.2026 sei nicht eingehalten worden, obwohl er am Stichtag noch bevorstand.
 
 \section{Entwurf~A und Endfassungen}
 \label{anh:berichte}
 
-\platzhalter{Entwurf~A}{Text des manuell erstellten Entwurfs, unverändert.}
+\platzhalter{Entwurf~A}{TEXT DES MANUELL ERSTELLTEN ENTWURFS UNVERÄNDERT EINFÜGEN.}
 
-\platzhalter{Endfassung~A}{Text nach Prüfung und Korrektur.}
+\platzhalter{Endfassung~A}{TEXT NACH PRÜFUNG UND KORREKTUR EINFÜGEN.}
 
-\platzhalter{Endfassung~B}{Text nach Prüfung und Korrektur.}
+\platzhalter{Endfassung~B}{TEXT NACH PRÜFUNG UND KORREKTUR EINFÜGEN.}
 
 \section{Zeit- und Korrekturprotokolle}
 \label{anh:protokolle}
 
-\platzhalter{Zeitprotokoll}{Beginn, Ende und Pausen je Schritt für Ablauf~A und Ablauf~B.}
+\platzhalter{Zeitprotokoll}{ERSTELLUNGS- UND PRÜFZEIT A, EINGABE- UND PRÜFZEIT B MIT BEGINN, ENDE UND PAUSEN EINTRAGEN.}
 
-\platzhalter{Korrekturprotokoll}{Jede Korrektur mit Abschnitt, altem und neuem Text und Anlass.}
+\platzhalter{Korrekturprotokoll}{JEDE KORREKTUR MIT ABSCHNITT, ALTEM UND NEUEM TEXT UND ANLASS EINTRAGEN.}
 

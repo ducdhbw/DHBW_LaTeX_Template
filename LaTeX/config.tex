@@ -166,13 +166,16 @@
 }
 
 \newcommand{\initializeBibliography}{
+    \clearpage
     \ihead{}
     \printbibliography[title=\Literaturverzeichnis] 
     \cleardoublepage
 }
 
 \newcommand{\initializeAppendix}{
+    \clearpage
     \appendix
-  \ihead{}
+  \ihead{\appendixname~\thechapter}
+  \addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
   \addtocontents{toc}{\protect\contentsline{chapter}{Anhang}{}{}}
 }
