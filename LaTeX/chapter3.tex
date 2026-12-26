@@ -1,13 +1,170 @@
 % !TEX root =  master.tex
-% Geplanter Umfang: 2,5 Seiten
+% Geplanter Umfang: 2,5 Seiten (ohne Tabellen und Abbildung)
 \chapter{Methodik des Praxisvergleichs}
 \label{kap:methodik}
+
+Der Praxisvergleich untersucht einen einzelnen Fall mit je einem Bericht aus Ablauf~A und Ablauf~B.
+Eine solche Fallstudie erlaubt keine statistisch gesicherten Aussagen \autocite[137]{runeson2009}; sie zeigt, wofür im untersuchten Fall Zeit aufgewendet wird und welche Fehler in den Berichten auftreten.
+Unterlagen, Aufgabe, Vorlage, Soll-Liste und Bewertungsregeln wurden festgelegt, bevor das Sprachmodell den ersten Entwurf erzeugte, und danach nicht mehr verändert.
 
 \section{Fiktiver Fall und Eingabedaten}
 \label{abs:fall}
 
+Untersucht wird ein erfundenes Projekt: Eine Luftzerlegungsanlage wird um einen zweiten Hauptluftverdichter erweitert.
+Die Projektleitung berichtet zum Stichtag 30.11.2026 an den Lenkungsausschuss, der am 08.12.2026 tagt.
+Der Fall ist fiktiv, weil dadurch keine vertraulichen Unternehmensdaten an den Anbieter des Sprachmodells gelangen und für jede Angabe feststeht, was richtig ist.
+Allerdings sind die Unterlagen kürzer und einheitlicher als in einem realen Projekt (Kapitel~\ref{abs:grenzen}).
+Tabelle~\ref{tab:unterlagen} nennt die sieben Unterlagen, die beide Abläufe verwenden.
+Sie haben unterschiedliche Stände, sodass eine spätere Unterlage Angaben einer früheren ersetzen kann.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Unterlagen des fiktiven Projekts}
+  \label{tab:unterlagen}
+  \begin{tabularx}{\textwidth}{@{}l L{38mm} l Z@{}}
+    \toprule
+    Nr. & Unterlage & Stand & Inhalt \\
+    \midrule
+    U1 & Projektsteckbrief & 01.09.2026 & Umfang, Empfänger, Freigabegrenzen der Projektleitung, Regeln für die Ampeln \\
+    U2 & Terminplan & 20.11.2026 & sechs Meilensteine mit Plan und Prognose \\
+    U3 & Kostenübersicht & 27.11.2026 & Budget, Ist, Obligo und Prognose für fünf Kostengruppen \\
+    U4 & Risikoregister & 13.11.2026 & vier Risiken mit Maßnahmen \\
+    U5 & Maßnahmenliste & 27.11.2026 & sechs Maßnahmen mit Verantwortlichen und Fälligkeit \\
+    U6 & Besprechungsprotokoll & 24.11.2026 & Stand der Arbeiten, Vorschläge und Anträge \\
+    U7 & E-Mail des Lieferanten & 26.11.2026 & Angaben zur Lieferung des Verdichters \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Die Unterlagen enthalten 13 kritische Stellen, an denen eine ungeprüfte Übernahme zu einem falschen oder lückenhaften Bericht führt.
+Tabelle~\ref{tab:typen} ordnet sie fünf Typen zu.
+Die Auswahl berücksichtigt bekannte Schwächen von Sprachmodellen: Zusammenfassungen können Angaben der Vorlage verfälschen oder Inhalte ergänzen, die dort nicht stehen \autocite[1908]{maynez2020}, und das Verbinden von Zahlen mit Hinweisen aus Gesprächen erwies sich in einem Experiment als fehleranfällig \autocite[412--413]{dellacqua2026}.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Typen kritischer Stellen in den Unterlagen}
+  \label{tab:typen}
+  \begin{tabularx}{\textwidth}{@{}L{29mm} Z Z@{}}
+    \toprule
+    Typ & Merkmal & Möglicher Fehler \\
+    \midrule
+    überholt & Eine spätere Unterlage ersetzt die Angabe. & Der alte Stand erscheint als aktuell. \\
+    nicht beschlossen & Die Angabe ist vorgeschlagen oder beantragt, aber nicht freigegeben. & Der Vorschlag erscheint als Beschluss. \\
+    fehlend & Die Angabe liegt noch nicht vor. & Die Lücke wird übergangen oder mit einer erfundenen Angabe gefüllt. \\
+    abzuleiten & Die Angabe ergibt sich erst aus einer Regel oder aus mehreren Unterlagen. & Die Schlussfolgerung fehlt oder ist falsch. \\
+    verwechselbar & Zwei verwandte Begriffe bezeichnen Verschiedenes, etwa Ist und Obligo. & Die Begriffe werden vertauscht. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Die Berichtsvorlage hat neun Abschnitte.
+Sie enthält die Inhalte, die der PMflex-Leitfaden für Statusberichte vorsieht, also Kosten, Zeitplan, Umfang und Änderungen, Risiken, Probleme, Meilensteine und Prognosen \autocite[76]{bva2026}; hinzu kommen Maßnahmen, Entscheidungsbedarf und offene Angaben.
+Die Aufgabe ist für beide Abläufe gleich: Zulässig sind nur Angaben aus den Unterlagen und Schlussfolgerungen, die sich daraus ergeben; fehlende Angaben sind zu benennen, und der Bericht soll höchstens etwa 700~Wörter umfassen.
+Aufgabe, Vorlage und Unterlagen stehen in Anhang~\ref{anh:unterlagen}; sie wurden mit Claude Opus~5.6 ausgearbeitet, also nicht mit dem untersuchten Modell.
+
 \section{Manueller und KI-gestützter Ablauf}
 \label{abs:ablaeufe}
 
+Abbildung~\ref{abb:ablaeufe} stellt die Abläufe gegenüber.
+Sie unterscheiden sich darin, wie der Entwurf entsteht; Eingabedaten, Aufgabe, Vorlage und die Regeln für die Prüfung sind gleich.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      x=1mm,y=1mm,font=\footnotesize,
+      schritt/.style={draw=black!70,line width=0.4pt,align=center,minimum height=11mm,text width=#1,inner sep=1mm},
+      dokument/.style={schritt=#1,fill=black!8},
+      pfeil/.style={-{Stealth[length=1.8mm]},line width=0.4pt,black!80},
+      klammer/.style={decorate,decoration={brace,amplitude=1.6mm},line width=0.4pt,black!80},
+      bewertung/.style={densely dashed,line width=0.4pt,black!60}]
+    \node[dokument=20mm] (ein) at (0,0) {Unterlagen, Aufgabe, Vorlage};
+    % Ablauf A
+    \node[schritt=41mm] (a1) at (41.5,17) {Autor liest die Unterlagen und verfasst den Bericht};
+    \node[dokument=17mm] (a2) at (79,17) {Entwurf~A};
+    \node[schritt=20mm] (a3) at (107,17) {prüfen und korrigieren};
+    \node[dokument=19mm] (a4) at (136.5,17) {Endfassung~A};
+    % Ablauf B
+    \node[schritt=17mm] (b1) at (29.5,-17) {Eingabe zusammen\-stellen};
+    \node[schritt=17mm] (b2) at (53.5,-17) {Modell erzeugt Text};
+    \node[dokument=17mm] (b3) at (79,-17) {Entwurf~B};
+    \node[schritt=20mm] (b4) at (107,-17) {prüfen und korrigieren};
+    \node[dokument=19mm] (b5) at (136.5,-17) {Endfassung~B};
+    % Pfeile
+    \draw[pfeil] (ein.north) |- (a1.west);
+    \draw[pfeil] (ein.south) |- (b1.west);
+    \draw[pfeil] (a1) -- (a2); \draw[pfeil] (a2) -- (a3); \draw[pfeil] (a3) -- (a4);
+    \draw[pfeil] (b1) -- (b2); \draw[pfeil] (b2) -- (b3); \draw[pfeil] (b3) -- (b4); \draw[pfeil] (b4) -- (b5);
+    % Zeiten
+    \draw[klammer] ($(a1.north west)+(0,2)$) -- node[above=1.8mm] {Erstellungszeit \(E_A\)} ($(a1.north east)+(0,2)$);
+    \draw[klammer] ($(a3.north west)+(0,2)$) -- node[above=1.8mm] {Prüfzeit \(P_A\)} ($(a3.north east)+(0,2)$);
+    \draw[klammer] ($(b2.south east)+(0,-2)$) -- node[below=1.8mm] {Erstellungszeit \(E_B\)} ($(b1.south west)+(0,-2)$);
+    \draw[klammer] ($(b4.south east)+(0,-2)$) -- node[below=1.8mm] {Prüfzeit \(P_B\)} ($(b4.south west)+(0,-2)$);
+    % Bewertung
+    \node[draw=black!60,densely dashed,line width=0.4pt,align=center,minimum height=8mm,text width=71mm,inner sep=1mm] (bew) at (107.75,0) {Bewertung: Faktentreue und Vollständigkeit};
+    \draw[bewertung] (a2.south) -- (a2.south |- bew.north);
+    \draw[bewertung] (a4.south) -- (a4.south |- bew.north);
+    \draw[bewertung] (b3.north) -- (b3.north |- bew.south);
+    \draw[bewertung] (b5.north) -- (b5.north |- bew.south);
+  \end{tikzpicture}
+  \caption{Ablauf~A (oben) und Ablauf~B (unten) mit erfassten Zeiten und bewerteten Fassungen}
+  \label{abb:ablaeufe}
+  \eigenedarstellung
+\end{figure}
+
+\textbf{Ablauf~A.} Ein Autor liest die Unterlagen und füllt die Vorlage ohne KI-Unterstützung aus.
+Der fertige Entwurf wird unverändert gespeichert; danach gleicht der Autor ihn mit den Unterlagen ab und korrigiert ihn bis zur Endfassung.
+
+\textbf{Ablauf~B.} Der andere Autor stellt Aufgabe, Vorlage und Unterlagen zu einer Eingabe zusammen.
+Das Sprachmodell erzeugt daraus den Entwurf, den der Autor nach denselben Regeln prüft und korrigiert.
+Jeder Autor übernimmt nur einen Ablauf, weil er die Unterlagen beim zweiten Bericht bereits kennen würde.
+Unterschiede zwischen den Personen lassen sich dadurch nicht vom Einfluss des Ablaufs trennen (Kapitel~\ref{abs:grenzen}).
+
+\textbf{Sprachmodell.} Verwendet wird GPT-6~Luna von OpenAI, aufgerufen am 26.12.2026 über Perplexity Computer.
+Der Anbieter bezeichnet es als sein effizientestes Modell für klar umrissene Aufgaben in großer Zahl \autocite{openai2026}; ein monatlicher Bericht mit fester Vorlage lässt sich dazu zählen.
+Das Modell erhält die gesamte Eingabe in einer Anfrage, ohne Beispielbericht und ohne Rückfragen; ob die Plattform weitere Vorgaben übermittelt, ist nicht einsehbar.
+Weil dieselbe Eingabe zu unterschiedlichen Ausgaben führen kann \autocite[17]{bsi2025}, wird sie zehnmal unverändert verwendet.
+Als Entwurf~B gilt der erste Lauf; durch diese vorab getroffene Festlegung kann kein besonders guter oder schlechter Entwurf ausgewählt werden.
+Die übrigen neun Läufe werden anhand der Soll-Liste und der kritischen Stellen ausgewertet und zeigen, ob seine Fehler Einzelfälle sind.
+
+\textbf{Zeitmessung.} Die Gesamtzeit \(T\) ist die Summe aus Erstellungszeit \(E\) und Prüfzeit \(P\); in Ablauf~B umfasst \(E\) das Zusammenstellen der Eingabe und die Generierung.
+Für den Unterschied der beiden Gesamtzeiten gilt:
+\begin{equation}
+  \Delta T = T_A - T_B = (E_A - E_B) - (P_B - P_A)
+  \label{gl:zeit}
+\end{equation}
+Ablauf~B ist demnach nur schneller, wenn er bei der Erstellung mehr Zeit spart, als die Prüfung zusätzlich erfordert.
+Weil die zehn Läufe vor dem Versuchstag stattfanden, stoppt der Autor nur die Zeit für die Eingabe und addiert die gemessene Generierungszeit von Lauf~1.
+Pausen zählen nicht; der Aufwand für Aufgabe und Vorlage bleibt außer Betracht, weil beide Abläufe sie gemeinsam nutzen.
+
 \section{Bewertungsraster}
 \label{abs:raster}
+
+Bewertet werden vier Fassungen: Entwurf und Endfassung aus jedem Ablauf.
+Die vollständigen Regeln stehen in Anhang~\ref{anh:regeln}.
+
+\textbf{Faktentreue.} Jeder Bericht wird in Einzelaussagen zerlegt, also in die kleinsten Angaben, die sich für sich allein prüfen lassen.
+Das Vorgehen lehnt sich an FActScore an, ein Verfahren zur Bewertung langer Texte aus Sprachmodellen \autocite[12076, 12078]{min2023}.
+Eine Einzelaussage ist \enquote{gestützt}, wenn sie in den Unterlagen steht oder eindeutig aus ihnen folgt, und \enquote{widersprochen}, wenn sie den Unterlagen widerspricht oder einen überholten Stand als aktuell darstellt; alle übrigen gelten als \enquote{nicht belegt}.
+Die Faktentreue \(F\) ist der Anteil der \(n_g\)~gestützten an allen \(n\)~Einzelaussagen, die Vollständigkeit \(V\) der Anteil der \(s\)~enthaltenen an den 24~Angaben der Soll-Liste:
+\begin{equation}
+  F = \frac{n_g}{n}\cdot 100\,\% \qquad\qquad V = \frac{s}{24}\cdot 100\,\%
+  \label{gl:kennzahlen}
+\end{equation}
+Die Faktentreue allein reicht nicht aus, weil sie Auslassungen nicht erfasst und bei einem Text mit weniger Angaben sogar steigen kann \autocite[12078]{min2023}.
+
+\textbf{Vollständigkeit.} Eine Soll-Angabe zählt nur als enthalten, wenn alle ihre Bestandteile richtig wiedergegeben sind.
+Von den 24~Angaben sind 13 entscheidungsrelevant: Ist eine davon falsch oder fehlt sie, könnte der Lenkungsausschuss anders entscheiden oder eine offene Entscheidung für getroffen halten.
+Zusätzlich wird festgehalten, welche der 13~kritischen Stellen der Bericht richtig behandelt.
+
+\textbf{Freigabe und Korrekturen.} Eine Fassung ist freigabefähig, wenn sie keine widersprochene oder nicht belegte Aussage enthält und alle entscheidungsrelevanten Angaben enthalten sind.
+Korrekturen werden nach ihrem Anlass gezählt: Eine Angabe ist falsch, nicht belegt oder fehlt, oder Sprache und Form werden geändert.
+Dadurch wird sichtbar, ob die Prüfung inhaltliche Fehler behebt oder vor allem Formulierungen betrifft.
+
+\textbf{Bewertung.} Beide Autoren bewerten die vier Fassungen zunächst getrennt; abweichende Urteile werden gezählt und gemeinsam geklärt.
+Soll-Liste und kritische Stellen lesen sie erst, wenn beide Berichte abgeschlossen sind \offen{nach dem Versuch bestätigen}.
+Entwurf~B und die übrigen neun Läufe wurden mit Claude Opus~5.6 vorbewertet%
+\ifbewertungbestaetigt
+  ; beide Autoren haben diese Einstufungen geprüft.
+\else
+  . \offen{Prüfung der Vorbewertung durch beide Autoren steht noch aus}
+\fi

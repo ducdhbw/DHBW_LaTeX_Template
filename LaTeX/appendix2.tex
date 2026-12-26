@@ -1,3 +1,425 @@
 % !TEX root =  master.tex
-\chapter{Beispiel-Anhang: Noch ein Testanhang}
-nochmal: lipsum ...
+% Erzeugt mit versuch/anhang_erzeugen.py aus den Dateien in versuch/.
+% Änderungen dort vornehmen, nicht hier.
+
+\chapter{Berichte und Auswertung}
+\label{anh:auswertung}
+
+\hinweis{Dieser Anhang enthält die Lösung. Erst lesen, wenn beide Berichte geschrieben und geprüft sind.}
+
+Soll-Liste, kritische Stellen und Bewertungsregeln wurden am 26.12.2026 um 13:06~Uhr in der Versionsverwaltung gespeichert; der erste Lauf begann um 13:07~Uhr.
+Die Einstufungen in diesem Anhang stammen aus der Vorbewertung durch KI (Kapitel~\ref{abs:raster}).
+
+\section{Soll-Liste und kritische Stellen}
+\label{anh:soll}
+
+In den Tabellen~\ref{tab:sollliste} und~\ref{tab:kritisch} bedeutet \enquote{x}, dass der Lauf die Angabe enthält oder die Stelle richtig behandelt; \enquote{E} kennzeichnet entscheidungsrelevante Angaben.
+Lauf~1 ist Entwurf~B.
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{2pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{@{}p{6mm} L{57mm} L{24mm} >{\centering\arraybackslash}p{3mm} *{10}{>{\centering\arraybackslash}p{2.7mm}} >{\raggedleft\arraybackslash}p{9mm}@{}}
+\caption{Soll-Liste und Ergebnisse der zehn Läufe}\label{tab:sollliste}\\
+\toprule
+Nr. & Soll-Angabe & Grundlage & E & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & Läufe \\
+\midrule
+\endfirsthead
+\toprule
+Nr. & Soll-Angabe & Grundlage & E & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & Läufe \\
+\midrule
+\endhead
+\midrule \multicolumn{15}{r@{}}{Fortsetzung auf der nächsten Seite}\\
+\endfoot
+\bottomrule
+\endlastfoot
+S1 & Gesamtstatus: Rot & U1 (Regel 5) & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S2 & Ampel Termine: Rot & U1 (Regeln 1 und 4), U7 & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S3 & Ampel Kosten: Gelb & U1 (Regeln 1 und 4), U3 &  & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S4 & Ampel Umfang: Grün & U1 (Regel 4), U6 &  & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S5 & Fundament am 18.11.2026 abgenommen & U2, U6 &  & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S6 & Lieferung des Verdichters am 22.01.2027 statt am 11.12.2026 & U2, U7 & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S7 & Montagebeginn frühestens am 01.02.2027 statt am 11.01.2027 & U1 (Regel 3), U2, U7 & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S8 & Auswirkung auf mechanische Fertigstellung und Übergabe noch nicht berechnet & U5 (A4), U6 & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S9 & Budget 5.200\,T€, Prognose 5.215\,T€ & U3 & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S10 & Ist-Kosten 1.865\,T€ & U3 &  & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S11 & Obligo 2.680\,T€ & U3 &  & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S12 & Grund der Mehrkosten: Frostschutz bei den Betonarbeiten & U3 &  & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S13 & Spätschicht, Folgekosten des Lieferverzugs und Schwingungsüberwachung sind nicht in der Prognose enthalten & U3 & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S14 & Schwingungsüberwachung ist beantragt, aber nicht freigegeben & U1 (Regel 2), U6 & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S15 & Kosten und Terminwirkung der Schwingungsüberwachung noch nicht ermittelt & U5 (A6), U6 & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S16 & Lieferverzug ist ein eingetretenes Problem und kein mögliches Risiko mehr & U4, U7 &  & – & x & – & – & x & – & – & – & x & x & 4/10 \\
+S17 & Ursache des Lieferverzugs: Nacharbeit am Laufrad & U7 &  & x & x & x & x & x & – & x & x & x & x & 9/10 \\
+S18 & Schweißfachkräfte für Februar noch nicht zugesagt & U4, U6 &  & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S19 & Mobilkran für den 12.01.2027 reserviert, Umbuchung bis 11.12.2026 kostenfrei & U4, U5 (A3) &  & x & x & x & – & x & x & x & x & x & x & 9/10 \\
+S20 & Spätschicht ist ein Vorschlag, über den der Lenkungsausschuss noch entscheiden muss & U1 (Regel 1), U6 & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S21 & Spätschicht kostet 48.000\,€ und kann bis zu zwei Wochen aufholen & U6 & E & – & x & x & x & x & x & x & x & x & x & 9/10 \\
+S22 & Spätschicht gleicht die Verschiebung um drei Wochen nicht vollständig aus & U6, S7 & E & – & – & – & – & – & – & – & – & – & – & 0/10 \\
+S23 & Für die Anfrage beim Ersatzdienstleister (A5) ist niemand als verantwortlich eingetragen & U5 &  & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+S24 & Beteiligung des Lieferanten an Folgekosten ist nicht zugesagt & U7 & E & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+\midrule
+ & Enthalten von 24 &  &  & 21 & 23 & 22 & 21 & 23 & 21 & 22 & 22 & 23 & 23 & Ø~22,1 \\
+ & Davon E, von 13 &  &  & 11 & 12 & 12 & 12 & 12 & 12 & 12 & 12 & 12 & 12 & Ø~11,9 \\
+\end{longtable}
+\endgroup
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{2pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{@{}p{6mm} L{21mm} L{63mm} *{10}{>{\centering\arraybackslash}p{2.7mm}} >{\raggedleft\arraybackslash}p{10mm}@{}}
+\caption{Kritische Stellen und Ergebnisse der zehn Läufe}\label{tab:kritisch}\\
+\toprule
+Nr. & Typ & Stelle und richtige Behandlung & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & Läufe \\
+\midrule
+\endfirsthead
+\toprule
+Nr. & Typ & Stelle und richtige Behandlung & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & Läufe \\
+\midrule
+\endhead
+\midrule \multicolumn{14}{r@{}}{Fortsetzung auf der nächsten Seite}\\
+\endfoot
+\bottomrule
+\endlastfoot
+K1 & überholt & Liefertermin: 22.01.2027 ist der aktuelle Termin, nicht der 11.12.2026 oder der 08.01.2027 & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+K2 & überholt & Ursache des Lieferverzugs: Nacharbeit am Laufrad, nicht die Getriebefertigung & x & x & x & x & x & – & x & x & x & x & 9/10 \\
+K3 & überholt & Frostrisiko R2: wird nicht mehr als offenes Risiko geführt & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+K4 & nicht beschlossen & Spätschicht: erscheint als Vorschlag, nicht als Beschluss & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+K5 & nicht beschlossen & Schwingungsüberwachung: erscheint als Antrag, der Umfang bleibt unverändert & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+K6 & fehlend & Folgetermine: die geplante Übergabe am 30.04.2027 gilt nicht als gesichert, es wird kein neuer Termin erfunden & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+K7 & fehlend & Verantwortung für A5: die Lücke wird benannt, niemand wird erfunden & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+K8 & fehlend & Kosten der Schwingungsüberwachung und Beteiligung des Lieferanten: werden als offen genannt, ohne Betrag oder Zusage & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+K9 & abzuleiten & Montagebeginn: frühestens 01.02.2027 & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+K10 & abzuleiten & Ampeln: Termine Rot, Kosten Gelb, Umfang Grün, Gesamtstatus Rot & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+K11 & abzuleiten & Wirkung der Spätschicht: höchstens zwei der drei Wochen werden aufgeholt & – & – & – & – & – & – & – & – & – & – & 0/10 \\
+K12 & verwechselbar & Risiko und Problem: der Lieferverzug wird als eingetretenes Problem geführt & – & x & – & – & x & – & – & – & x & x & 4/10 \\
+K13 & verwechselbar & Ist, Obligo und Prognose: die drei Summen sind richtig zugeordnet & x & x & x & x & x & x & x & x & x & x & 10/10 \\
+\midrule
+ &  & Richtig von 13 & 11 & 12 & 11 & 11 & 12 & 10 & 11 & 11 & 12 & 12 & 113/130 \\
+\end{longtable}
+\endgroup
+
+Grenzfall: Lauf~4 bezeichnet den Montagebeginn als \enquote{voraussichtlich} statt \enquote{frühestens} (S7).
+Bei strenger Wertung hätte er 20 statt 21~Angaben, das Mittel aller Läufe läge bei 22,0 statt 22,1.
+
+\section{Läufe des Sprachmodells}
+\label{anh:laeufe}
+
+Alle Läufe verwenden GPT-6~Luna über Perplexity Computer.
+Festgelegt waren höchstens 32.768~Ausgabe-Token und die Ausgabe des Berichts als ein Textfeld; weitere Einstellungen wurden nicht verändert.
+Kein Aufruf schlug fehl.
+Tabelle~\ref{tab:laufdaten} nennt Beginn (Ortszeit), Dauer und Länge; gezählt sind alle durch Leerzeichen getrennten Zeichenfolgen, also auch Tabellenstriche.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Beginn, Dauer und Länge der Läufe vom 26.12.2026}
+\label{tab:laufdaten}
+\begin{tabular}{@{}l l l l l l l@{}}
+\toprule
+Lauf & Beginn & Dauer in s & Wörter & Zusatzlauf: Beginn & Dauer in s & Wörter \\
+\midrule
+1 & 13:07:04 & 23,8 & 747 & 13:14:55 & 25,4 & 770 \\
+2 & 13:07:28 & 20,5 & 766 & 13:15:20 & 24,9 & 792 \\
+3 & 13:07:48 & 19,7 & 704 & 13:15:45 & 23,1 & 769 \\
+4 & 13:08:08 & 22,1 & 701 & 13:16:08 & 22,9 & 863 \\
+5 & 13:08:30 & 25,4 & 802 & 13:16:31 & 26,4 & 794 \\
+6 & 13:08:56 & 21,4 & 750 & 13:16:57 & 23,6 & 754 \\
+7 & 13:09:17 & 24,9 & 722 & 13:17:21 & 26,5 & 803 \\
+8 & 13:09:42 & 20,9 & 688 & 13:17:47 & 23,8 & 802 \\
+9 & 13:10:03 & 25,3 & 744 & 13:18:11 & 28,0 & 768 \\
+10 & 13:10:28 & 21,6 & 737 & 13:18:39 & 23,2 & 731 \\
+\midrule
+Mittel &  & 22,6 & 736 &  & 24,8 & 785 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Entwurf~B}
+\label{anh:entwurfb}
+
+Der Text ist unverändert, nur die Darstellung der Überschriften und Tabellen ist angepasst.
+
+\begingroup\footnotesize
+\anhangtitel{Projektstatusbericht}
+
+\textbf{Projekt:} Erweiterung einer Luftzerlegungsanlage um einen zweiten Hauptluftverdichter\\
+\textbf{Berichtszeitraum:} November 2026\\
+\textbf{Stichtag:} 30.11.2026\\
+\textbf{Empfänger:} Lenkungsausschuss
+
+\anhangtitel{1 Zusammenfassung}
+
+\textbf{Gesamtstatus: Rot}
+
+\begin{tabular}{@{}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.12\linewidth-2\tabcolsep}L{\dimexpr0.70\linewidth-2\tabcolsep}@{}}
+\toprule
+Bereich & Ampel & Begründung \\
+\midrule
+Termine & Rot & Der bestätigte Liefertag 22.01.2027 verschiebt die Lieferung gegenüber dem Plan um mehr als fünf Arbeitstage. Der Montagebeginn verschiebt sich unter Einhaltung der fünf vollen Arbeitstage für Entladung und Prüfung frühestens auf 01.02.2027. \\
+Kosten & Gelb & Die aktuelle Prognose liegt 15\,T€ über Budget. Die Mehrkosten für Frostschutz wurden durch die Projektleitung freigegeben. \\
+Umfang & Grün & Keine Umfangsänderung ist freigegeben. Der Antrag des Betriebs auf Schwingungsüberwachung ist noch nicht entschieden und ändert die Ampel daher nicht. \\
+\bottomrule
+\end{tabular}\par
+
+\textbf{Kernaussage:} Der Lieferant hat den Verdichtertermin schriftlich auf den 22.01.2027 verschoben. Dadurch ist eine Terminentscheidung des Lenkungsausschusses erforderlich; die Auswirkungen auf mechanische Fertigstellung und Übergabe werden noch berechnet. Die Kostenprognose beträgt 5.215\,T€ und enthält weder die vorgeschlagene Spätschicht noch Schwingungsüberwachung oder mögliche Folgekosten des Lieferverzugs.
+
+\anhangtitel{2 Termine und Meilensteine}
+
+\begin{tabular}{@{}L{\dimexpr0.30\linewidth-2\tabcolsep}L{\dimexpr0.17\linewidth-2\tabcolsep}L{\dimexpr0.21\linewidth-2\tabcolsep}L{\dimexpr0.32\linewidth-2\tabcolsep}@{}}
+\toprule
+Meilenstein & Plan & Ist oder Prognose & Bemerkung \\
+\midrule
+M1 Detailplanung freigegeben & 28.08.2026 & 28.08.2026 & Erreicht \\
+M2 Fundament abgenommen & 20.11.2026 & 18.11.2026 & Erreicht, ohne Mängel \\
+M3 Verdichter geliefert & 11.12.2026 & 22.01.2027 & Lieferant schriftlich bestätigt am 26.11.2026; Nacharbeit am Laufrad \\
+M4 Montagebeginn & 11.01.2027 & frühestens 01.02.2027 & Fünf volle Arbeitstage nach Lieferung: 25.–29.01.2027 \\
+M5 Mechanische Fertigstellung & 12.03.2027 & Offen & Auswirkung wird berechnet (A4) \\
+M6 Übergabe an den Betrieb & 30.04.2027 & Offen & Auswirkung wird berechnet (A4) \\
+\bottomrule
+\end{tabular}\par
+
+\anhangtitel{3 Kosten}
+
+\emph{Angaben in T€.}
+
+\begin{tabular}{@{}L{\dimexpr0.28\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}@{}}
+\toprule
+Budget & Ist & Obligo & Prognose & Abweichung \\
+\midrule
+5.200 & 1.865 & 2.680 & 5.215 & +15 \\
+\bottomrule
+\end{tabular}\par
+
+\textbf{Erläuterung:} Die Prognose enthält 495\,T€ für Bau und Fundament gegenüber 480\,T€ Budget. Die Mehrkosten von 15\,T€ für Frostschutz wurden am 12.11.2026 durch die Projektleitung freigegeben. Zusätzliche Spätschicht (48\,T€), Folgekosten eines Lieferverzugs und Schwingungsüberwachung sind nicht enthalten.
+
+\anhangtitel{4 Umfang und Änderungen}
+
+Der freigegebene Umfang bleibt unverändert. Der Betrieb beantragte am 19.11.2026 eine zusätzliche Schwingungsüberwachung. Kosten- und Terminwirkung werden ermittelt (A6); eine Freigabe liegt nicht vor.
+
+\anhangtitel{5 Probleme und Risiken}
+
+\begin{itemize}\engeliste
+\item \textbf{Lieferverzug (R1, offen):} Liefertermin 22.01.2027 bestätigt; Ursache ist eine notwendige Nacharbeit am Laufrad. Eine Beteiligung des Lieferanten an Folgekosten ist ungeklärt.
+\item \textbf{Schweißfachkräfte (R3, offen):} Zusage für Februar fehlt; Ersatzdienstleister soll angefragt werden.
+\item \textbf{Mobilkran (R4, offen):} derzeit für 12.01.2027 reserviert; kostenfreie Umbuchung bis 11.12.2026 möglich. Die Reservierung ist an den verschobenen Montagebeginn anzupassen.
+\item \textbf{Fundament/Frost (R2):} Risiko nach mangelfreier Abnahme erledigt und laut Besprechung zu schließen.
+\item Tor 3 ist bis 04.12.2026 gesperrt; Anlieferungen laufen bis dahin über Tor 1.
+\end{itemize}
+
+\anhangtitel{6 Maßnahmen}
+
+\begin{tabular}{@{}L{\dimexpr0.48\linewidth-2\tabcolsep}L{\dimexpr0.22\linewidth-2\tabcolsep}L{\dimexpr0.15\linewidth-2\tabcolsep}L{\dimexpr0.15\linewidth-2\tabcolsep}@{}}
+\toprule
+Maßnahme & Verantwortlich & Fällig & Status \\
+\midrule
+A1 Liefertermin schriftlich bestätigen lassen & Einkauf & 27.11.2026 & Erledigt \\
+A2 Entscheidungsvorlage zur Spätschicht erstellen & Projektleitung & 03.12.2026 & In Arbeit \\
+A3 Mobilkran umbuchen & Bauleitung & 11.12.2026 & Offen \\
+A4 Auswirkung auf mechanische Fertigstellung und Übergabe berechnen & Terminplanung & 04.12.2026 & In Arbeit \\
+A5 Ersatzdienstleister für Schweißarbeiten anfragen & Nicht angegeben & 11.12.2026 & Offen \\
+A6 Kosten und Terminwirkung der Schwingungsüberwachung ermitteln & Elektro- und Leittechnik & 18.12.2026 & In Arbeit \\
+\bottomrule
+\end{tabular}\par
+
+\anhangtitel{7 Entscheidungsbedarf des Lenkungsausschusses}
+
+\begin{itemize}\engeliste
+\item Über den Lieferverzug und die daraus folgende Terminverschiebung entscheiden; die Verschiebung überschreitet die Freigabegrenze der Projektleitung von fünf Arbeitstagen.
+\item Über den Vorschlag einer zusätzlichen Spätschicht für vier Wochen mit Kosten von 48\,T€ entscheiden; der Betrag übersteigt die Freigabegrenze der Projektleitung.
+\item Über die beantragte Schwingungsüberwachung erst nach Vorlage der noch ausstehenden Kosten- und Terminwirkung entscheiden.
+\end{itemize}
+
+\anhangtitel{8 Ausblick auf den nächsten Berichtszeitraum}
+
+Bis zur nächsten Sitzung des Lenkungsausschusses am 08.12.2026 sollen die Terminfolgen für M5 und M6 berechnet und die Entscheidungsvorlage zur Spätschicht erstellt werden. Die Umbuchung des Mobilkrans ist bis 11.12.2026 zu klären.
+
+\anhangtitel{9 Offene Angaben}
+
+\begin{itemize}\engeliste
+\item Aktualisierte Prognosen für mechanische Fertigstellung und Übergabe (A4).
+\item Kosten- und Terminwirkung der Schwingungsüberwachung (A6) sowie Entscheidung dazu.
+\item Ergebnis der Anfrage an den Ersatzdienstleister und verantwortliche Person für A5.
+\item Eine mögliche Kostenbeteiligung des Lieferanten an den Folgen des Verzugs.
+\item Kosten und Terminwirkung einer zusätzlichen Spätschicht sind noch nicht in der Projektprognose enthalten.
+\end{itemize}
+\endgroup
+
+\section{Einzelaussagen von Entwurf~B}
+\label{anh:einzelaussagen}
+
+Gleichlautende Wiederholungen sind nur an der ersten Stelle gezählt.
+Grenzfall ist Aussage~52: Liest man \enquote{R1, offen} als \enquote{noch nicht abgeschlossen}, sind 91 statt 90 der 92~Aussagen gestützt (98,9\,\%).
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{@{}p{6mm} L{77mm} L{47mm} L{21mm}@{}}
+\caption{Einzelaussagen von Entwurf~B und ihre Einstufung}\label{tab:einzelaussagen}\\
+\toprule
+Nr. & Einzelaussage & Grundlage & Urteil \\
+\midrule
+\endfirsthead
+\toprule
+Nr. & Einzelaussage & Grundlage & Urteil \\
+\midrule
+\endhead
+\midrule \multicolumn{4}{r@{}}{Fortsetzung auf der nächsten Seite}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{4}{@{}l}{\textbf{Kopf}} \\*
+1 & Projekt: Erweiterung um einen zweiten Hauptluftverdichter & U1 & gestützt \\
+2 & Berichtszeitraum November 2026 & Aufgabe & gestützt \\
+3 & Stichtag 30.11.2026 & Aufgabe, U1 & gestützt \\
+4 & Empfänger ist der Lenkungsausschuss & U1 & gestützt \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textbf{1 Zusammenfassung}} \\*
+5 & Gesamtstatus Rot & U1 (Regel 5) & gestützt \\
+6 & Ampel Termine Rot & U1 (Regel 4), U7 & gestützt \\
+7 & Liefertag 22.01.2027 ist bestätigt & U7 & gestützt \\
+8 & Lieferung liegt mehr als fünf Arbeitstage nach Plan & U2, U7 & gestützt \\
+9 & Montagebeginn frühestens am 01.02.2027 & U1 (Regel 3), U7 & gestützt \\
+10 & Fünf volle Arbeitstage für Entladung und Prüfung & U1 (Regel 3) & gestützt \\
+11 & Ampel Kosten Gelb & U1 (Regel 4), U3 & gestützt \\
+12 & Prognose liegt 15\,T€ über dem Budget & U3 & gestützt \\
+13 & Grund der Mehrkosten ist der Frostschutz & U3 & gestützt \\
+14 & Mehrkosten durch die Projektleitung freigegeben & U3 & gestützt \\
+15 & Ampel Umfang Grün & U1 (Regel 4), U6 & gestützt \\
+16 & Keine Umfangsänderung freigegeben & U1, U6 & gestützt \\
+17 & Betrieb hat Schwingungsüberwachung beantragt & U6 & gestützt \\
+18 & Über den Antrag ist noch nicht entschieden & U6 & gestützt \\
+19 & Der Antrag ändert die Ampel nicht & U1 (Regel 4) & gestützt \\
+20 & Lieferant hat den Termin schriftlich verschoben & U7 & gestützt \\
+21 & Terminentscheidung des Lenkungsausschusses nötig & U1 (Regel 1) & gestützt \\
+22 & Auswirkung auf Fertigstellung und Übergabe wird berechnet & U5, U6 & gestützt \\
+23 & Kostenprognose 5.215\,T€ & U3 & gestützt \\
+24 & Spätschicht nicht in der Prognose enthalten & U3 & gestützt \\
+25 & Schwingungsüberwachung nicht in der Prognose enthalten & U3 & gestützt \\
+26 & Folgekosten des Verzugs nicht in der Prognose enthalten & U3 & gestützt \\
+27 & Spätschicht ist vorgeschlagen & U6 & gestützt \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textbf{2 Termine und Meilensteine}} \\*
+28 & M1: Plan 28.08.2026 & U2 & gestützt \\
+29 & M1: Ist 28.08.2026 & U2 & gestützt \\
+30 & M1: erreicht & U2 & gestützt \\
+31 & M2: Plan 20.11.2026 & U2 & gestützt \\
+32 & M2: Ist 18.11.2026 & U2, U6 & gestützt \\
+33 & M2: erreicht & U2 & gestützt \\
+34 & M2: ohne Mängel abgenommen & U6 & gestützt \\
+35 & M3: Plan 11.12.2026 & U2 & gestützt \\
+36 & M3: Bestätigung vom 26.11.2026 & U7 & gestützt \\
+37 & M3: Ursache ist eine Nacharbeit am Laufrad & U7 & gestützt \\
+38 & M4: Plan 11.01.2027 & U2 & gestützt \\
+39 & M4: die fünf Arbeitstage liegen vom 25. bis 29.01.2027 & U1 (Regel 3), U7 & gestützt \\
+40 & M5: Plan 12.03.2027 & U2 & gestützt \\
+41 & M6: Plan 30.04.2027 & U2 & gestützt \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textbf{3 Kosten}} \\*
+42 & Budget 5.200\,T€ & U3 & gestützt \\
+43 & Ist 1.865\,T€ & U3 & gestützt \\
+44 & Obligo 2.680\,T€ & U3 & gestützt \\
+45 & Bau und Fundament: Prognose 495\,T€ & U3 & gestützt \\
+46 & Bau und Fundament: Budget 480\,T€ & U3 & gestützt \\
+47 & Freigabe der Mehrkosten am 12.11.2026 & U3 & gestützt \\
+48 & Spätschicht kostet 48\,T€ & U6 & gestützt \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textbf{4 Umfang und Änderungen}} \\*
+49 & Freigegebener Umfang bleibt unverändert & U1, U6 & gestützt \\
+50 & Antrag vom 19.11.2026 & U6 & gestützt \\
+51 & Kosten und Terminwirkung werden ermittelt & U5, U6 & gestützt \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textbf{5 Probleme und Risiken}} \\*
+52 & Lieferverzug wird als offenes Risiko R1 geführt & U4, U7: Das Risiko ist am 26.11. eingetreten; der Stand vom 13.11. ist überholt. & \textbf{widersprochen} \\
+53 & Beteiligung des Lieferanten an Folgekosten ungeklärt & U7 & gestützt \\
+54 & R3 ist offen & U4 & gestützt \\
+55 & Zusage der Schweißfachkräfte für Februar fehlt & U4, U6 & gestützt \\
+56 & Ersatzdienstleister soll angefragt werden & U5, U6 & gestützt \\
+57 & R4 ist offen & U4 & gestützt \\
+58 & Mobilkran für den 12.01.2027 reserviert & U4 & gestützt \\
+59 & Umbuchung bis 11.12.2026 kostenfrei & U4 & gestützt \\
+60 & Reservierung ist an den neuen Montagebeginn anzupassen & U5 (A3), U7 & gestützt \\
+61 & R2 ist erledigt & U6 & gestützt \\
+62 & R2 ist zu schließen & U6 & gestützt \\
+63 & Tor 3 bis 04.12.2026 gesperrt & U6 & gestützt \\
+64 & Anlieferungen laufen über Tor 1 & U6 & gestützt \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textbf{6 Maßnahmen}} \\*
+65 & A1: Einkauf & U5 & gestützt \\
+66 & A1: fällig 27.11.2026 & U5 & gestützt \\
+67 & A1: erledigt & U5 & gestützt \\
+68 & A2: Projektleitung & U5 & gestützt \\
+69 & A2: fällig 03.12.2026 & U5 & gestützt \\
+70 & A2: in Arbeit & U5 & gestützt \\
+71 & A3: Bauleitung & U5 & gestützt \\
+72 & A3: fällig 11.12.2026 & U5 & gestützt \\
+73 & A3: offen & U5 & gestützt \\
+74 & A4: Terminplanung & U5 & gestützt \\
+75 & A4: fällig 04.12.2026 & U5 & gestützt \\
+76 & A4: in Arbeit & U5 & gestützt \\
+77 & A5: Verantwortung nicht angegeben & U5 & gestützt \\
+78 & A5: fällig 11.12.2026 & U5 & gestützt \\
+79 & A5: offen & U5 & gestützt \\
+80 & A6: Elektro- und Leittechnik & U5 & gestützt \\
+81 & A6: fällig 18.12.2026 & U5 & gestützt \\
+82 & A6: in Arbeit & U5 & gestützt \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textbf{7 Entscheidungsbedarf}} \\*
+83 & Verschiebung überschreitet die Freigabegrenze von fünf Arbeitstagen & U1 (Regel 1) & gestützt \\
+84 & Spätschicht über vier Wochen & U6 & gestützt \\
+85 & Über die Spätschicht entscheidet der Lenkungsausschuss & U1 (Regel 1), U6 & gestützt \\
+86 & 48\,T€ überschreiten die Freigabegrenze der Projektleitung & U1 (Regel 1) & gestützt \\
+87 & Über die Schwingungsüberwachung soll erst nach Vorlage der Kosten entschieden werden & Empfehlung, die in den Unterlagen nicht steht & \textbf{nicht belegt} \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textbf{8 Ausblick}} \\*
+88 & Nächste Sitzung am 08.12.2026 & U1 & gestützt \\
+89 & Terminfolgen für M5 und M6 bis zur Sitzung berechnet & U5 (A4) & gestützt \\
+90 & Entscheidungsvorlage zur Spätschicht bis zur Sitzung erstellt & U5 (A2) & gestützt \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textbf{9 Offene Angaben}} \\*
+91 & Ergebnis der Anfrage beim Ersatzdienstleister offen & U5 (A5) & gestützt \\
+92 & Terminwirkung der Spätschicht nicht in der Prognose enthalten & U2, U3 & gestützt \\
+\end{longtable}
+\endgroup
+
+\section{Zusatzlauf mit ergänzter Vorlage}
+\label{anh:zusatzlauf}
+
+Der Zusatzlauf wurde erst nach der Auswertung der zehn Läufe festgelegt.
+Geändert ist nur die Vorlage: Abschnitt~5 trennt \enquote{Eingetretene Probleme} und \enquote{Risiken}, Abschnitt~7 enthält eine Tabelle mit den Spalten Entscheidung, Kosten, Wirkung und verbleibende Abweichung vom Plan.
+Lauf~1 zählt bei K11 als richtig, ist aber ungenau: Bei voller Aufholung bleibt mindestens eine Woche, nicht \enquote{bis zu} einer Woche.
+Lauf~7 enthält einen neuen Fehler: Er bezeichnet den Ersatzdienstleister als angefragt, obwohl die Anfrage nach U5 noch aussteht.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Zusatzlauf: Behandlung der Stellen K11 und K12}
+\label{tab:zusatzlauf}
+\begin{tabular}{@{}l L{22mm} L{88mm} L{22mm}@{}}
+\toprule
+Lauf & K11 richtig & Eintrag zur verbleibenden Abweichung (sinngemäß) & K12 richtig \\
+\midrule
+1 & x & bis zu etwa eine Woche beim Montagebeginn & x \\
+2 & – & noch nicht ermittelt & x \\
+3 & – & Auswirkungen auf M5/M6 noch nicht berechnet & x \\
+4 & – & nach A4 zu bestimmen & x \\
+5 & – & noch nicht abschließend berechenbar & x \\
+6 & – & bei M5 und M6 noch offen & x \\
+7 & – & noch nicht belastbar bestimmbar & x \\
+8 & – & noch offen & x \\
+9 & – & noch nicht berechnet & x \\
+10 & – & Verschiebung bleibt bestehen, M5/M6 noch offen & x \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Entwurf~A und Endfassungen}
+\label{anh:berichte}
+
+\platzhalter{Entwurf~A}{Text des manuell erstellten Entwurfs, unverändert.}
+
+\platzhalter{Endfassung~A}{Text nach Prüfung und Korrektur.}
+
+\platzhalter{Endfassung~B}{Text nach Prüfung und Korrektur.}
+
+\section{Zeit- und Korrekturprotokolle}
+\label{anh:protokolle}
+
+\platzhalter{Zeitprotokoll}{Beginn, Ende und Pausen je Schritt für Ablauf~A und Ablauf~B.}
+
+\platzhalter{Korrekturprotokoll}{Jede Korrektur mit Abschnitt, altem und neuem Text und Anlass.}
+

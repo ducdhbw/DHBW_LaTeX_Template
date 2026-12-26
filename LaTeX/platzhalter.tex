@@ -1,0 +1,125 @@
+% !TEX root =  master.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   PLATZHALTER UND MESSWERTE
+%   Hier stehen nur die Befehle. Die Werte stehen in messwerte.tex.
+%
+%   \offen{Text}                    fehlende Angabe, rot in eckigen Klammern
+%   \platzhalter{Titel}{Inhalt}     Kasten für einen noch fehlenden Abschnitt
+%   \hinweis{Text}                  Hinweis für die Autoren, vor der Abgabe
+%                                   mit \hinweisefalse in messwerte.tex ausschalten
+%   \messwert{Name}{Wert}           Messwert festlegen, leer = noch nicht gemessen
+%   \wert[Stellen]{Rechnung}{Text}  Ergebnis der Rechnung oder \offen{Text}
+%   \fall{Rechnung}{>0}{<0}{=0}{Text}  Textbaustein je nach Vorzeichen
+%                                   oder \offen{Text}
+%
+%   Wie viele Platzhalter noch offen sind, steht am Ende von master.log.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{xcolor}
+\usepackage[breakable]{tcolorbox}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+
+\definecolor{offenrot}{RGB}{165,20,20}
+\definecolor{kastengrau}{gray}{0.95}
+\definecolor{liniengrau}{gray}{0.55}
+
+% Tabellen: feine Linien oben, unter dem Kopf und unten
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.5pt}
+\captionsetup{justification=centering}
+\captionsetup[table]{position=above,skip=4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Z}{>{\raggedright\arraybackslash}X}
+\setlength{\aboverulesep}{1.5pt}
+\setlength{\belowrulesep}{2.5pt}
+
+% Anhang: Zwischentitel in abgedruckten Unterlagen und enge Listen
+\newcommand{\anhangtitel}[1]{\par\medskip{\bfseries #1\par}\nopagebreak\smallskip}
+\newcommand{\engeliste}{\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\eigenedarstellung}{\par\vspace{2pt}{\small Quelle: eigene Darstellung}}
+
+\newcounter{offenestellen}
+\newif\ifhinweise
+\newif\ifbewertungbestaetigt
+
+\newcommand{\offen}[1]{%
+  \stepcounter{offenestellen}%
+  \textcolor{offenrot}{[#1]}}
+
+\newcommand{\platzhalter}[2]{%
+  \stepcounter{offenestellen}%
+  \begin{tcolorbox}[breakable,colback=kastengrau,colframe=liniengrau,
+      boxrule=0.4pt,arc=0pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+      before skip=2mm,after skip=4mm,parbox=false]
+    \small\raggedright
+    \textcolor{offenrot}{\textbf{Platzhalter: #1}}\par\smallskip
+    #2
+  \end{tcolorbox}}
+
+\newcommand{\hinweis}[1]{%
+  \ifhinweise
+    \begin{tcolorbox}[breakable,colback=white,colframe=offenrot,
+        boxrule=0.6pt,arc=0pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+        before skip=2mm,after skip=4mm,parbox=false]
+      \small\raggedright
+      \textcolor{offenrot}{\textbf{Hinweis für die Autoren (nicht für die Abgabe):}} #1
+    \end{tcolorbox}
+  \fi}
+
+\ExplSyntaxOn
+\prop_new:N \g_pa_messwerte_prop
+\fp_new:N \l_pa_ergebnis_fp
+\tl_new:N \l_pa_ausgabe_tl
+
+\NewDocumentCommand \messwert { m m }
+  {
+    \tl_if_blank:nTF {#2}
+      { \prop_gput:Nnn \g_pa_messwerte_prop {#1} { nan } }
+      { \prop_gput:Nnn \g_pa_messwerte_prop {#1} { (#2) } }
+  }
+
+% In Rechnungen verwendbar, z. B. \mw{ErstellungA} + \mw{PruefungA}
+\NewExpandableDocumentCommand \mw { m }
+  {
+    \prop_if_in:NnTF \g_pa_messwerte_prop {#1}
+      { \prop_item:Nn \g_pa_messwerte_prop {#1} }
+      { nan }
+  }
+
+\NewDocumentCommand \wert { O{1} m m }
+  {
+    \fp_set:Nn \l_pa_ergebnis_fp {#2}
+    \fp_compare:nTF { \l_pa_ergebnis_fp = \l_pa_ergebnis_fp }
+      {
+        \tl_set:Nx \l_pa_ausgabe_tl
+          { \fp_to_decimal:n { round ( \l_pa_ergebnis_fp , #1 ) } }
+        \int_compare:nNnT {#1} > { 0 }
+          {
+            \tl_if_in:NnF \l_pa_ausgabe_tl { . }
+              { \tl_put_right:Nx \l_pa_ausgabe_tl { . \prg_replicate:nn {#1} { 0 } } }
+          }
+        \tl_replace_all:Nnn \l_pa_ausgabe_tl { . } { , }
+        \tl_replace_all:Nnn \l_pa_ausgabe_tl { - } { \textminus }
+        \tl_use:N \l_pa_ausgabe_tl
+      }
+      { \offen {#3} }
+  }
+
+\NewDocumentCommand \fall { m +m +m +m m }
+  {
+    \fp_set:Nn \l_pa_ergebnis_fp {#1}
+    \fp_compare:nTF { \l_pa_ergebnis_fp = \l_pa_ergebnis_fp }
+      {
+        \fp_compare:nNnTF { \l_pa_ergebnis_fp } > { 0 }
+          {#2}
+          { \fp_compare:nNnTF { \l_pa_ergebnis_fp } < { 0 } {#3} {#4} }
+      }
+      { \offen {#5} }
+  }
+\ExplSyntaxOff
+
+\AtEndDocument{\typeout{Platzhalter: noch \theoffenestellen\space offene Stellen}}

@@ -1,0 +1,89 @@
+% !TEX root =  master.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   MESSWERTE DES PRAXISVERGLEICHS
+%   Werte zwischen die leeren Klammern schreiben. Tabellen, Summen,
+%   Prozentwerte und die Vergleichssätze in Kapitel 5 und 6 entstehen
+%   daraus automatisch. Solange ein Wert fehlt, steht im Text ein
+%   roter Platzhalter.
+%
+%   Zeiten in Minuten: 35 Minuten 20 Sekunden = 35 + 20/60
+%   Dezimalzeichen in dieser Datei ist der Punkt.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Hinweise für die Autoren anzeigen. Vor der Abgabe: \hinweisefalse
+\hinweisetrue
+
+% Auf \bewertungbestaetigttrue ändern, sobald beide Autoren die
+% Vorbewertung durch KI geprüft und abweichende Urteile geklärt haben.
+\bewertungbestaetigtfalse
+
+% Tag, an dem beide Berichte geschrieben und geprüft wurden, z. B. 04.01.2027
+\newcommand{\datumversuch}{\offen{Datum}}
+
+% --- Zeiten in Minuten -------------------------------------------
+\messwert{ErstellungA}{}           % Ablauf A: Unterlagen öffnen bis Entwurf fertig
+\messwert{PruefungA}{}             % Ablauf A: Abgleich und Korrektur
+\messwert{EingabeB}{}              % Ablauf B: Eingabe zusammenstellen und einfügen
+\messwert{GenerierungB}{23.8/60}   % Ablauf B: gemessen am 26.12.2026, Lauf 1
+\messwert{PruefungB}{}             % Ablauf B: Abgleich und Korrektur
+
+% --- Korrekturen, gezählt nach Anlass ----------------------------
+\messwert{KorrFalschA}{}           % Angabe war falsch
+\messwert{KorrUnbelegtA}{}         % Angabe war nicht belegt
+\messwert{KorrFehltA}{}            % Angabe fehlte
+\messwert{KorrFormA}{}             % Sprache oder Form
+\messwert{KorrFalschB}{}
+\messwert{KorrUnbelegtB}{}
+\messwert{KorrFehltB}{}
+\messwert{KorrFormB}{}
+\messwert{GefundenB}{}             % wie viele der vier nötigen Korrekturen gefunden wurden
+
+% --- Bewertung der vier Fassungen --------------------------------
+% Aussagen, davon gestützt, widersprochen, nicht belegt;
+% Soll-Angaben (von 24), davon entscheidungsrelevant (von 13);
+% kritische Stellen richtig (von 13)
+\messwert{EntwurfAAussagen}{}
+\messwert{EntwurfAGestuetzt}{}
+\messwert{EntwurfAWiderspruch}{}
+\messwert{EntwurfAUnbelegt}{}
+\messwert{EntwurfASoll}{}
+\messwert{EntwurfAEntscheidung}{}
+\messwert{EntwurfAKritisch}{}
+
+\messwert{EntwurfBAussagen}{92}
+\messwert{EntwurfBGestuetzt}{90}
+\messwert{EntwurfBWiderspruch}{1}
+\messwert{EntwurfBUnbelegt}{1}
+\messwert{EntwurfBSoll}{21}
+\messwert{EntwurfBEntscheidung}{11}
+\messwert{EntwurfBKritisch}{11}
+
+\messwert{EndeAAussagen}{}
+\messwert{EndeAGestuetzt}{}
+\messwert{EndeAWiderspruch}{}
+\messwert{EndeAUnbelegt}{}
+\messwert{EndeASoll}{}
+\messwert{EndeAEntscheidung}{}
+\messwert{EndeAKritisch}{}
+
+\messwert{EndeBAussagen}{}
+\messwert{EndeBGestuetzt}{}
+\messwert{EndeBWiderspruch}{}
+\messwert{EndeBUnbelegt}{}
+\messwert{EndeBSoll}{}
+\messwert{EndeBEntscheidung}{}
+\messwert{EndeBKritisch}{}
+
+% Urteile, in denen die beiden Autoren zunächst voneinander abwichen
+\messwert{AbweichendeUrteile}{}
+
+% --- Abgeleitete Größen, nicht ändern ----------------------------
+\newcommand{\erstellungB}{(\mw{EingabeB}+\mw{GenerierungB})}
+\newcommand{\gesamtA}{(\mw{ErstellungA}+\mw{PruefungA})}
+\newcommand{\gesamtB}{(\erstellungB+\mw{PruefungB})}
+\newcommand{\korrA}{(\mw{KorrFalschA}+\mw{KorrUnbelegtA}+\mw{KorrFehltA}+\mw{KorrFormA})}
+\newcommand{\korrB}{(\mw{KorrFalschB}+\mw{KorrUnbelegtB}+\mw{KorrFehltB}+\mw{KorrFormB})}
+\newcommand{\faktentreue}[1]{(100*\mw{#1Gestuetzt}/\mw{#1Aussagen})}
+\newcommand{\vollstaendigkeit}[1]{(100*\mw{#1Soll}/24)}
+% \freigabe{EndeA}: 1 = Freigaberegel erfüllt, -1 = nicht erfüllt
+\newcommand{\freigabe}[1]{((\mw{#1Widerspruch}+\mw{#1Unbelegt}+(13-\mw{#1Entscheidung}))=0 ? 1 : -1)+0*(\mw{#1Widerspruch}+\mw{#1Unbelegt}+\mw{#1Entscheidung})}

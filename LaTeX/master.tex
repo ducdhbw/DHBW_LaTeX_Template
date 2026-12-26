@@ -94,6 +94,8 @@
 % @stud: gegebenenfalls anpassen
 %
 \input{config}
+\input{platzhalter}  % Befehle für Platzhalter, Tabellen und Messwerte
+\input{messwerte}    % eigene Messwerte eintragen
 
 % @stud
 %
@@ -151,15 +153,15 @@
 \tableofcontents
 \cleardoublepage
 
-%   Tabellenverzeichnis (einschalten, sobald es Tabellen gibt)
-%\phantomsection
-%\listoftables
-%\cleardoublepage
+%   Tabellenverzeichnis
+\phantomsection
+\listoftables
+\cleardoublepage
 
-% Abbildungsverzeichnis (einschalten, sobald es Abbildungen gibt)
-%\phantomsection
-%\listoffigures
-%\cleardoublepage
+% Abbildungsverzeichnis
+\phantomsection
+\listoffigures
+\cleardoublepage
 
 %   Listingsverzeichnis / Quelltextverzeichnis
 %\phantomsection
@@ -219,9 +221,9 @@
 % @stud: einzelne Anhänge bearbeiten und eigene Anhänge hier einfügen 
 %        die nachfolgenden Zeilen deaktivieren, wenn keine Anhänge verwendet werden
 %
-%\initializeAppendix
-%\input{appendix1}
-%\input{appendix2}
+\initializeAppendix
+\input{appendix1}   % A: Unterlagen, Aufgabe, Vorlage, Bewertungsregeln
+\input{appendix2}   % B: Berichte und Auswertung
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \singlespacing

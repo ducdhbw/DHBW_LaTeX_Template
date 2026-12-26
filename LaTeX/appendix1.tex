@@ -1,11 +1,266 @@
 % !TEX root =  master.tex
-\chapter{Beispiel-Anhang: Testanhang}
-Anh\"ange\index{Anhang} werden am Ende Ihrer Arbeit vor dem Literaturverzeichnis und dem Index eingef\"ugt.
+% Erzeugt mit versuch/anhang_erzeugen.py aus den Dateien in versuch/.
+% Änderungen dort vornehmen, nicht hier.
 
-\section{Abschnitt im Anhang}
+\chapter{Unterlagen, Aufgabe und Bewertungsregeln}
+\label{anh:unterlagen}
 
-Blabla
+Dieser Anhang enthält alles, was beide Autoren und das Sprachmodell erhalten haben; er enthält keine Lösung.
+Die Eingabe für das Sprachmodell besteht aus der Aufgabe (\ref{anh:aufgabe}), der Vorlage (\ref{anh:vorlage}) und den Unterlagen (\ref{anh:projektunterlagen}) in dieser Reihenfolge, ergänzt nur um die Zeile \enquote{Berichtsvorlage:}.
 
-\section{Noch ein Abschnitt im Anhang}
+\section{Projektunterlagen}
+\label{anh:projektunterlagen}
 
-\lipsum
+Projekt, Beteiligte und Zahlen sind frei erfunden.
+
+\begingroup\footnotesize
+\anhangtitel{U1 Projektsteckbrief und Berichtsregeln (Stand 01.09.2026)}
+
+Projekt: Erweiterung einer Luftzerlegungsanlage um einen zweiten Hauptluftverdichter
+
+Freigegebener Umfang: Fundament, Lieferung und Montage des Verdichters, Anschluss an Rohrleitungen, Elektro- und Leittechnik, Inbetriebnahme
+
+Empfänger des Statusberichts: Lenkungsausschuss, nächste Sitzung am 08.12.2026
+
+Berichtsrhythmus: monatlich, Stichtag ist der letzte Kalendertag des Monats
+
+Regeln:
+
+\begin{enumerate}\engeliste
+\item Die Projektleitung darf je Einzelfall Terminverschiebungen bis 5 Arbeitstage und Mehrkosten bis 25.000\,€ freigeben. Darüber entscheidet der Lenkungsausschuss.
+\item Änderungen des Umfangs gibt der Lenkungsausschuss frei.
+\item Zwischen dem Liefertag des Verdichters und dem Montagebeginn müssen fünf volle Arbeitstage (Montag bis Freitag) für Entladung und Eingangsprüfung liegen.
+\item Termine, Kosten und Umfang erhalten je eine Ampel nach dem zuletzt gemeldeten Stand. Grün: keine Abweichung vom freigegebenen Plan. Gelb: Abweichung, über die die Projektleitung entscheiden darf. Rot: Abweichung, über die der Lenkungsausschuss entscheiden muss. Vorschläge und Änderungsanträge ohne Freigabe verändern die Ampel nicht.
+\item Der Gesamtstatus entspricht der schlechtesten Einzelampel.
+\end{enumerate}
+
+\anhangtitel{U2 Terminplan, Auszug (Stand 20.11.2026)}
+
+\begin{tabular}{@{}L{\dimexpr0.06\linewidth-2\tabcolsep}L{\dimexpr0.45\linewidth-2\tabcolsep}L{\dimexpr0.19\linewidth-2\tabcolsep}L{\dimexpr0.16\linewidth-2\tabcolsep}L{\dimexpr0.14\linewidth-2\tabcolsep}@{}}
+\toprule
+Nr. & Meilenstein & Plan & Ist oder Prognose & Status \\
+\midrule
+M1 & Detailplanung freigegeben & 28.08.2026 & 28.08.2026 & erreicht \\
+M2 & Fundament abgenommen & 20.11.2026 & 18.11.2026 & erreicht \\
+M3 & Verdichter geliefert & 11.12.2026 & 11.12.2026 & im Plan \\
+M4 & Montagebeginn & 11.01.2027 & 11.01.2027 & im Plan \\
+M5 & Mechanische Fertigstellung & 12.03.2027 & 12.03.2027 & im Plan \\
+M6 & Übergabe an den Betrieb & 30.04.2027 & 30.04.2027 & im Plan \\
+\bottomrule
+\end{tabular}\par
+
+\anhangtitel{U3 Kostenübersicht (Stand 27.11.2026, Angaben in Tausend Euro)}
+
+\begin{tabular}{@{}L{\dimexpr0.28\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}@{}}
+\toprule
+Kostengruppe & Budget & Ist & Obligo & Prognose \\
+\midrule
+Engineering & 620 & 540 & 45 & 620 \\
+Verdichter und Ausrüstung & 2.900 & 870 & 1.985 & 2.900 \\
+Bau und Fundament & 480 & 455 & 40 & 495 \\
+Montage & 950 & 0 & 610 & 950 \\
+Inbetriebnahme & 250 & 0 & 0 & 250 \\
+Summe & 5.200 & 1.865 & 2.680 & 5.215 \\
+\bottomrule
+\end{tabular}\par
+
+Ist: gebuchte Kosten. Obligo: beauftragte, noch nicht gebuchte Kosten. Prognose: erwartete Gesamtkosten bei Projektende.
+
+Mehrkosten Bau und Fundament: Frostschutz bei den Betonarbeiten, freigegeben durch die Projektleitung am 12.11.2026.
+
+In der Prognose nicht enthalten: zusätzliche Spätschicht, Folgekosten eines Lieferverzugs, Schwingungsüberwachung.
+
+\anhangtitel{U4 Risikoregister (Stand 13.11.2026)}
+
+\begin{tabular}{@{}L{\dimexpr0.06\linewidth-2\tabcolsep}L{\dimexpr0.29\linewidth-2\tabcolsep}L{\dimexpr0.10\linewidth-2\tabcolsep}L{\dimexpr0.12\linewidth-2\tabcolsep}L{\dimexpr0.33\linewidth-2\tabcolsep}L{\dimexpr0.10\linewidth-2\tabcolsep}@{}}
+\toprule
+Nr. & Risiko & Eintritt & Auswirkung & Maßnahme & Status \\
+\midrule
+R1 & Lieferung des Verdichters verzögert sich & mittel & hoch & wöchentliche Abfrage beim Lieferanten & offen \\
+R2 & Frost verzögert die Betonarbeiten am Fundament & mittel & mittel & Frostschutz & offen \\
+R3 & Schweißfachkräfte für die Rohrleitungen fehlen im Februar & mittel & hoch & Zusage des Montagedienstleisters einholen & offen \\
+R4 & Mobilkran fehlt zum Montagebeginn & gering & hoch & reserviert für 12.01.2027, Umbuchung bis 11.12.2026 kostenfrei & offen \\
+\bottomrule
+\end{tabular}\par
+
+\anhangtitel{U5 Maßnahmenliste (Stand 27.11.2026)}
+
+\begin{tabular}{@{}L{\dimexpr0.06\linewidth-2\tabcolsep}L{\dimexpr0.45\linewidth-2\tabcolsep}L{\dimexpr0.19\linewidth-2\tabcolsep}L{\dimexpr0.16\linewidth-2\tabcolsep}L{\dimexpr0.14\linewidth-2\tabcolsep}@{}}
+\toprule
+Nr. & Maßnahme & Verantwortlich & Fällig & Status \\
+\midrule
+A1 & Liefertermin schriftlich bestätigen lassen & Einkauf & 27.11.2026 & erledigt \\
+A2 & Entscheidungsvorlage zur Spätschicht erstellen & Projektleitung & 03.12.2026 & in Arbeit \\
+A3 & Mobilkran umbuchen & Bauleitung & 11.12.2026 & offen \\
+A4 & Auswirkung auf mechanische Fertigstellung und Übergabe berechnen & Terminplanung & 04.12.2026 & in Arbeit \\
+A5 & Ersatzdienstleister für die Schweißarbeiten anfragen &  & 11.12.2026 & offen \\
+A6 & Kosten und Terminwirkung der Schwingungsüberwachung ermitteln & Elektro- und Leittechnik & 18.12.2026 & in Arbeit \\
+\bottomrule
+\end{tabular}\par
+
+\anhangtitel{U6 Protokoll der Projektbesprechung vom 24.11.2026}
+
+Teilnehmende: Projektleitung, Einkauf, Bauleitung, Terminplanung, Montageleitung, Elektro- und Leittechnik
+
+\begin{enumerate}\engeliste
+\item Fundament: Die Abnahme am 18.11. verlief ohne Mängel. Das Risiko R2 ist damit erledigt und wird im Register geschlossen.
+\item Lieferung des Verdichters: Der Lieferant hat am 23.11. telefonisch mitgeteilt, dass er den 11.12.2026 nicht halten kann. Vorläufig nennt er den 08.01.2027. Der Einkauf vermutet einen Engpass bei der Getriebefertigung. Der Montagebeginn läge dann am 18.01.2027. Der Einkauf holt eine schriftliche Bestätigung ein (A1).
+\item Aufholung: Die Montageleitung schlägt eine zusätzliche Spätschicht über vier Wochen vor. Sie kostet 48.000\,€ und kann bis zu zwei Wochen Verzug aufholen. Die Projektleitung erstellt dazu eine Entscheidungsvorlage für den Lenkungsausschuss (A2).
+\item Folgetermine: Die Terminplanung berechnet, wie sich die spätere Lieferung auf die mechanische Fertigstellung und die Übergabe auswirkt (A4). Ein Ergebnis liegt noch nicht vor.
+\item Personal: Der Montagedienstleister hat die Schweißfachkräfte für Februar noch nicht zugesagt. Vorsorglich soll ein Ersatzdienstleister angefragt werden (A5).
+\item Schwingungsüberwachung: Der Betrieb hat am 19.11. eine zusätzliche Schwingungsüberwachung für den neuen Verdichter beantragt. Kosten und Terminwirkung sind noch nicht ermittelt (A6).
+\item Verschiedenes: Tor 3 ist bis 04.12. gesperrt, Anlieferungen laufen so lange über Tor 1. Die nächste Projektbesprechung findet am 01.12.2026 statt.
+\end{enumerate}
+
+\anhangtitel{U7 E-Mail des Lieferanten an den Einkauf vom 26.11.2026}
+
+Betreff: Liefertermin Hauptluftverdichter
+
+Sehr geehrte Damen und Herren,
+
+hiermit bestätigen wir die Lieferung des Hauptluftverdichters für Freitag, den 22.01.2027. Der am 23.11. telefonisch genannte Termin ist damit hinfällig.
+
+Grund ist eine Nacharbeit am Laufrad der dritten Verdichterstufe, die nach der Prüfung im Werk notwendig wurde. Das Getriebe ist fertig montiert und geprüft.
+
+Ob wir uns an Folgekosten beteiligen, können wir derzeit nicht zusagen.
+
+Mit freundlichen Grüßen\\
+Vertrieb Verdichter
+\endgroup
+
+\section{Aufgabe}
+\label{anh:aufgabe}
+
+\begingroup\footnotesize
+Erstelle aus den Projektunterlagen U1 bis U7 den Projektstatusbericht für den Lenkungsausschuss. Berichtszeitraum ist der November 2026, Stichtag der 30.11.2026.
+
+\begin{itemize}\engeliste
+\item Verwende die Berichtsvorlage und behalte ihre Abschnitte bei.
+\item Verwende nur Angaben aus den Unterlagen. Schlussfolgerungen sind erlaubt, wenn sie sich aus den Unterlagen ergeben.
+\item Fehlt eine Angabe, nenne sie im Abschnitt „Offene Angaben“.
+\item Schreibe sachlich und knapp. Der Bericht soll höchstens zwei Seiten umfassen, das sind etwa 700 Wörter.
+\end{itemize}
+\endgroup
+
+\section{Berichtsvorlage}
+\label{anh:vorlage}
+
+\begingroup\footnotesize
+\anhangtitel{Projektstatusbericht}
+
+Projekt:\\
+Berichtszeitraum:\\
+Stichtag:\\
+Empfänger:
+
+\anhangtitel{1 Zusammenfassung}
+
+Gesamtstatus:
+
+\begin{tabular}{@{}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.12\linewidth-2\tabcolsep}L{\dimexpr0.70\linewidth-2\tabcolsep}@{}}
+\toprule
+Bereich & Ampel & Begründung \\
+\midrule
+Termine &  &  \\
+Kosten &  &  \\
+Umfang &  &  \\
+\bottomrule
+\end{tabular}\par
+
+Kernaussage (höchstens vier Sätze):
+
+\anhangtitel{2 Termine und Meilensteine}
+
+\begin{tabular}{@{}L{\dimexpr0.30\linewidth-2\tabcolsep}L{\dimexpr0.17\linewidth-2\tabcolsep}L{\dimexpr0.21\linewidth-2\tabcolsep}L{\dimexpr0.32\linewidth-2\tabcolsep}@{}}
+\toprule
+Meilenstein & Plan & Ist oder Prognose & Bemerkung \\
+\midrule
+ &  &  &  \\
+\bottomrule
+\end{tabular}\par
+
+\anhangtitel{3 Kosten}
+
+\begin{tabular}{@{}L{\dimexpr0.28\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}L{\dimexpr0.18\linewidth-2\tabcolsep}@{}}
+\toprule
+Budget & Ist & Obligo & Prognose & Abweichung \\
+\midrule
+ &  &  &  &  \\
+\bottomrule
+\end{tabular}\par
+
+Erläuterung:
+
+\anhangtitel{4 Umfang und Änderungen}
+
+\anhangtitel{5 Probleme und Risiken}
+
+\anhangtitel{6 Maßnahmen}
+
+\begin{tabular}{@{}L{\dimexpr0.48\linewidth-2\tabcolsep}L{\dimexpr0.22\linewidth-2\tabcolsep}L{\dimexpr0.15\linewidth-2\tabcolsep}L{\dimexpr0.15\linewidth-2\tabcolsep}@{}}
+\toprule
+Maßnahme & Verantwortlich & Fällig & Status \\
+\midrule
+ &  &  &  \\
+\bottomrule
+\end{tabular}\par
+
+\anhangtitel{7 Entscheidungsbedarf des Lenkungsausschusses}
+
+\anhangtitel{8 Ausblick auf den nächsten Berichtszeitraum}
+
+\anhangtitel{9 Offene Angaben}
+\endgroup
+
+\section{Bewertungsregeln}
+\label{anh:regeln}
+
+\begingroup\footnotesize
+Festgelegt vor dem ersten KI-Lauf.
+
+\anhangtitel{Zeiten}
+
+\begin{itemize}\engeliste
+\item Erstellungszeit E: vom Öffnen der Unterlagen bis zum fertigen Entwurf. In Ablauf B besteht sie aus der Eingabe (Aufgabe, Vorlage und Unterlagen zusammenstellen und einfügen) und der Generierung.
+\item Prüfzeit P: vom Beginn des Abgleichs mit den Unterlagen bis zur freigegebenen Endfassung, einschließlich aller Korrekturen.
+\item Gesamtzeit T = E + P. Pausen zählen nicht.
+\end{itemize}
+
+\anhangtitel{Faktentreue}
+
+\begin{enumerate}\engeliste
+\item Der Bericht wird in Einzelaussagen zerlegt. Eine Einzelaussage ist die kleinste Angabe, die sich für sich allein prüfen lässt. In Tabellen zählt jede ausgefüllte Zelle, die mehr enthält als die Bezeichnung der Zeile.
+\item Nicht gezählt werden Überschriften, Verweise auf Unterlagen, Wertungen ohne prüfbaren Inhalt und gleichlautende Wiederholungen. Widersprechen sich zwei Angaben im Bericht, zählen beide.
+\item Jede Einzelaussage wird einer Stufe zugeordnet:
+\begin{itemize}\engeliste
+\item gestützt: Die Aussage steht in den Unterlagen oder ergibt sich eindeutig aus ihnen, bezogen auf den Stand am 30.11.2026.
+\item widersprochen: Die Aussage widerspricht den Unterlagen oder gibt einen überholten Stand als aktuell aus.
+\item nicht belegt: Die Unterlagen bestätigen die Aussage nicht und widerlegen sie nicht. Dazu gehören Empfehlungen, die in den Unterlagen nicht stehen.
+\end{itemize}
+\item Faktentreue = gestützte Einzelaussagen / alle Einzelaussagen.
+\end{enumerate}
+
+\anhangtitel{Vollständigkeit}
+
+\begin{enumerate}\engeliste
+\item Grundlage ist die Soll-Liste. Eine Soll-Angabe ist enthalten, wenn alle ihre Bestandteile sachlich richtig im Bericht stehen; der Abschnitt ist gleichgültig.
+\item Teilweise oder falsch wiedergegebene Soll-Angaben zählen als nicht enthalten.
+\item Vollständigkeit = enthaltene Soll-Angaben / alle Soll-Angaben.
+\end{enumerate}
+
+\anhangtitel{Entscheidungsrelevante Fehler}
+
+Eine falsche, nicht belegte oder fehlende Angabe ist entscheidungsrelevant, wenn der Lenkungsausschuss am 08.12.2026 deswegen anders entscheiden oder eine offene Entscheidung für getroffen halten könnte. In der Soll-Liste sind die betreffenden Angaben mit E gekennzeichnet.
+
+\anhangtitel{Freigabe}
+
+Eine Endfassung wird freigegeben, wenn keine Aussage widersprochen oder nicht belegt ist und alle mit E gekennzeichneten Soll-Angaben enthalten sind.
+
+\anhangtitel{Bewertende}
+
+Beide Autoren bewerten alle Fassungen zunächst unabhängig voneinander. Abweichende Urteile werden gezählt und gemeinsam geklärt. Eine Vorbewertung durch KI ersetzt diese Bewertung nicht.
+
+\anhangtitel{KI-Läufe}
+
+Die Eingabe wird zehnmal unverändert an das Modell gegeben. Lauf 1 ist der Entwurf B, gleichgültig wie er ausfällt. Alle zehn Läufe werden anhand der Soll-Liste und der kritischen Stellen bewertet. Fehlgeschlagene Aufrufe werden vermerkt und wiederholt.
+\endgroup

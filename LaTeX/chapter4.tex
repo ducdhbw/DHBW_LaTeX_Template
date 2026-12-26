@@ -1,10 +1,168 @@
 % !TEX root =  master.tex
-% Geplanter Umfang: 2,5 Seiten
+% Geplanter Umfang: 2,5 Seiten (ohne Tabellen)
+% Alle eigenen Messwerte kommen aus messwerte.tex.
 \chapter{Ergebnisse}
 \label{kap:ergebnisse}
+
+\hinweis{Ab hier steht die Lösung des Falls. Wer noch einen der beiden Berichte schreiben oder prüfen muss, liest Kapitel~\ref{kap:ergebnisse}, Kapitel~\ref{kap:diskussion} und Anhang~\ref{anh:auswertung} erst danach. Rote Angaben in eckigen Klammern füllen sich, sobald die Werte in \texttt{messwerte.tex} eingetragen sind.}
+
+Dieses Kapitel stellt zuerst Zeit- und Korrekturaufwand, danach Faktentreue und Vollständigkeit dar.
+Grundlage sind die beiden Berichte vom \datumversuch{} und die zehn Läufe des Sprachmodells vom 26.12.2026; die Einordnung folgt in Kapitel~\ref{kap:diskussion}.
 
 \section{Bearbeitungszeit und Korrekturaufwand}
 \label{abs:zeit}
 
+Tabelle~\ref{tab:zeiten} enthält die gemessenen Zeiten beider Abläufe.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Bearbeitungszeit in Minuten}
+  \label{tab:zeiten}
+  \begin{tabularx}{\textwidth}{@{}Z L{35mm} L{35mm}@{}}
+    \toprule
+    Schritt & Ablauf~A & Ablauf~B \\
+    \midrule
+    Eingabe zusammenstellen & -- & \wert{\mw{EingabeB}}{offen} \\
+    Entwurf verfassen oder generieren & \wert{\mw{ErstellungA}}{offen} & \wert{\mw{GenerierungB}}{offen} \\
+    Erstellungszeit \(E\) & \wert{\mw{ErstellungA}}{offen} & \wert{\erstellungB}{offen} \\
+    Prüfzeit \(P\) & \wert{\mw{PruefungA}}{offen} & \wert{\mw{PruefungB}}{offen} \\
+    Gesamtzeit \(T\) & \wert{\gesamtA}{offen} & \wert{\gesamtB}{offen} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Gesamtzeit.} Bis zur geprüften Endfassung dauert Ablauf~A \wert{\gesamtA}{Zeit~A}~Minuten und Ablauf~B \wert{\gesamtB}{Zeit~B}~Minuten.
+\fall{\gesamtA-\gesamtB}
+  {Ablauf~B ist damit um \wert{\gesamtA-\gesamtB}{}~Minuten oder \wert[0]{100*(\gesamtA-\gesamtB)/\gesamtA}{}\,\% kürzer.}
+  {Ablauf~B dauert damit \wert{\gesamtB-\gesamtA}{}~Minuten oder \wert[0]{100*(\gesamtB-\gesamtA)/\gesamtA}{}\,\% länger.}
+  {Beide Abläufe dauern damit gleich lang.}
+  {Satz zum Unterschied der Gesamtzeiten}
+\fall{\mw{ErstellungA}-\erstellungB}
+  {Bei der Erstellung spart Ablauf~B \wert{\mw{ErstellungA}-\erstellungB}{}~Minuten;}
+  {Schon die Erstellung dauert in Ablauf~B \wert{\erstellungB-\mw{ErstellungA}}{}~Minuten länger;}
+  {Die Erstellung dauert in beiden Abläufen gleich lang;}
+  {Satz zur Erstellungszeit}
+\fall{\mw{PruefungB}-\mw{PruefungA}}
+  {die Prüfung von Entwurf~B benötigt dagegen \wert{\mw{PruefungB}-\mw{PruefungA}}{}~Minuten mehr als die von Entwurf~A.}
+  {auch die Prüfung ist um \wert{\mw{PruefungA}-\mw{PruefungB}}{}~Minuten kürzer als in Ablauf~A.}
+  {die Prüfung dauert bei beiden Entwürfen gleich lang.}
+  {Satz zur Prüfzeit}
+
+Die Generierung von Entwurf~B dauert 23,8~Sekunden.
+In den zehn Läufen liegt sie zwischen 19,7 und 25,4~Sekunden, im Mittel bei 22,6~Sekunden, und damit immer unter einer halben Minute.
+Wie lange Ablauf~B insgesamt dauert, hängt deshalb vor allem von der Eingabe und der Prüfung ab.
+Aus Gleichung~\ref{gl:zeit} folgt ein Grenzwert: Ablauf~B ist im Vorteil, solange die Prüfung von Entwurf~B weniger als \wert{\gesamtA-\erstellungB}{Grenzwert \(T_A - E_B\)}~Minuten dauert.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Anzahl der Korrekturen nach Anlass}
+  \label{tab:korrekturen}
+  \begin{tabularx}{\textwidth}{@{}Z L{35mm} L{35mm}@{}}
+    \toprule
+    Anlass & Ablauf~A & Ablauf~B \\
+    \midrule
+    Angabe falsch & \wert[0]{\mw{KorrFalschA}}{offen} & \wert[0]{\mw{KorrFalschB}}{offen} \\
+    Angabe nicht belegt & \wert[0]{\mw{KorrUnbelegtA}}{offen} & \wert[0]{\mw{KorrUnbelegtB}}{offen} \\
+    Angabe fehlt & \wert[0]{\mw{KorrFehltA}}{offen} & \wert[0]{\mw{KorrFehltB}}{offen} \\
+    Sprache und Form & \wert[0]{\mw{KorrFormA}}{offen} & \wert[0]{\mw{KorrFormB}}{offen} \\
+    Summe & \wert[0]{\korrA}{offen} & \wert[0]{\korrB}{offen} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Korrekturaufwand.} Entwurf~B ist nach der Freigaberegel an vier Stellen inhaltlich zu ändern: Eine Aussage ist falsch, eine ist nicht belegt, und zwei entscheidungsrelevante Angaben fehlen (Kapitel~\ref{abs:faktentreue}).
+Bei der Prüfung werden \wert[0]{\mw{GefundenB}}{Anzahl} dieser vier Stellen gefunden.
+\fall{4-\mw{GefundenB}}
+  {Die Prüfung beseitigt damit nicht alle Fehler, die einer Freigabe entgegenstehen.}
+  {}
+  {Die Prüfung beseitigt damit alle Fehler, die einer Freigabe entgegenstehen.}
+  {Satz zu übersehenen Stellen}
+Insgesamt werden in Ablauf~A \wert[0]{\korrA}{Anzahl} und in Ablauf~B \wert[0]{\korrB}{Anzahl}~Korrekturen vorgenommen (Tabelle~\ref{tab:korrekturen}); davon betreffen \wert[0]{\mw{KorrFormA}}{Anzahl} und \wert[0]{\mw{KorrFormB}}{Anzahl} nur Sprache und Form.
+
 \section{Faktentreue und Vollständigkeit}
 \label{abs:faktentreue}
+
+Tabelle~\ref{tab:guete} fasst die Bewertung der vier Fassungen zusammen.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Bewertung der Entwürfe und Endfassungen}
+  \label{tab:guete}
+  \begin{tabularx}{\textwidth}{@{}Z L{19mm} L{19mm} L{25mm} L{25mm}@{}}
+    \toprule
+    Kennzahl & Entwurf~A & Entwurf~B & Endfassung~A & Endfassung~B \\
+    \midrule
+    Einzelaussagen & \wert[0]{\mw{EntwurfAAussagen}}{offen} & \wert[0]{\mw{EntwurfBAussagen}}{offen} & \wert[0]{\mw{EndeAAussagen}}{offen} & \wert[0]{\mw{EndeBAussagen}}{offen} \\
+    \quad gestützt & \wert[0]{\mw{EntwurfAGestuetzt}}{offen} & \wert[0]{\mw{EntwurfBGestuetzt}}{offen} & \wert[0]{\mw{EndeAGestuetzt}}{offen} & \wert[0]{\mw{EndeBGestuetzt}}{offen} \\
+    \quad widersprochen & \wert[0]{\mw{EntwurfAWiderspruch}}{offen} & \wert[0]{\mw{EntwurfBWiderspruch}}{offen} & \wert[0]{\mw{EndeAWiderspruch}}{offen} & \wert[0]{\mw{EndeBWiderspruch}}{offen} \\
+    \quad nicht belegt & \wert[0]{\mw{EntwurfAUnbelegt}}{offen} & \wert[0]{\mw{EntwurfBUnbelegt}}{offen} & \wert[0]{\mw{EndeAUnbelegt}}{offen} & \wert[0]{\mw{EndeBUnbelegt}}{offen} \\
+    Faktentreue \(F\) in \% & \wert{\faktentreue{EntwurfA}}{offen} & \wert{\faktentreue{EntwurfB}}{offen} & \wert{\faktentreue{EndeA}}{offen} & \wert{\faktentreue{EndeB}}{offen} \\
+    Soll-Angaben (von 24) & \wert[0]{\mw{EntwurfASoll}}{offen} & \wert[0]{\mw{EntwurfBSoll}}{offen} & \wert[0]{\mw{EndeASoll}}{offen} & \wert[0]{\mw{EndeBSoll}}{offen} \\
+    Vollständigkeit \(V\) in \% & \wert{\vollstaendigkeit{EntwurfA}}{offen} & \wert{\vollstaendigkeit{EntwurfB}}{offen} & \wert{\vollstaendigkeit{EndeA}}{offen} & \wert{\vollstaendigkeit{EndeB}}{offen} \\
+    entscheidungsrelevante Angaben (von 13) & \wert[0]{\mw{EntwurfAEntscheidung}}{offen} & \wert[0]{\mw{EntwurfBEntscheidung}}{offen} & \wert[0]{\mw{EndeAEntscheidung}}{offen} & \wert[0]{\mw{EndeBEntscheidung}}{offen} \\
+    kritische Stellen richtig (von 13) & \wert[0]{\mw{EntwurfAKritisch}}{offen} & \wert[0]{\mw{EntwurfBKritisch}}{offen} & \wert[0]{\mw{EndeAKritisch}}{offen} & \wert[0]{\mw{EndeBKritisch}}{offen} \\
+    freigabefähig & \fall{\freigabe{EntwurfA}}{ja}{nein}{}{offen} & \fall{\freigabe{EntwurfB}}{ja}{nein}{}{offen} & \fall{\freigabe{EndeA}}{ja}{nein}{}{offen} & \fall{\freigabe{EndeB}}{ja}{nein}{}{offen} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Faktentreue.} Entwurf~B enthält 92~Einzelaussagen, von denen 90 gestützt sind (97,8\,\%).
+Alle Termine und Beträge sind richtig übernommen.
+Eine Aussage widerspricht den Unterlagen: Der Bericht führt den Lieferverzug weiter als offenes Risiko~R1, obwohl der Lieferant den neuen Termin am 26.11.2026 schriftlich bestätigt hat.
+Aus dem möglichen Verzug ist damit ein eingetretenes Problem geworden, also ein ungeplantes Ereignis, das eine Maßnahme des Projektmanagements erfordert \autocite[132]{bva2026}.
+Eine weitere Aussage ist nicht belegt: Der Entwurf empfiehlt, über die beantragte Schwingungsüberwachung erst zu entscheiden, wenn deren Kosten und Terminwirkung vorliegen.
+Die Empfehlung ist nachvollziehbar, steht aber in keiner Unterlage.
+
+\textbf{Vollständigkeit.} Entwurf~B enthält 21 der 24~Soll-Angaben (87,5\,\%) und elf der 13~entscheidungsrelevanten.
+Neben der richtigen Einordnung des Lieferverzugs fehlen zwei Angaben zur vorgeschlagenen Spätschicht.
+Der Montagebeginn verschiebt sich um drei Wochen; die Spätschicht kann davon bis zu zwei aufholen und gleicht die Verschiebung somit nicht vollständig aus.
+Der Entwurf nennt nur ihre Kosten von 48.000~€.
+Der Lenkungsausschuss müsste über diesen Betrag entscheiden, ohne die Wirkung zu kennen.
+Obwohl fast alle Aussagen richtig sind, ist Entwurf~B deshalb nicht freigabefähig.
+
+\textbf{Wiederholungsläufe.} Die zehn Läufe enthalten 21 bis 23 der 24~Soll-Angaben, im Mittel 22,1 (92,1\,\%); Entwurf~B gehört zu den drei Läufen mit dem niedrigsten Wert.
+Keiner der zehn Entwürfe ist freigabefähig.
+Tabelle~\ref{tab:laeufe} zeigt, wie die Läufe die kritischen Stellen behandeln.
+Überholte, nicht beschlossene und fehlende Angaben geben sie fast immer richtig wieder; kein Lauf stellt die Spätschicht als beschlossen dar oder erfindet einen neuen Übergabetermin.
+Von den 17~Abweichungen entfallen 16 auf zwei Stellen: Kein Lauf hält fest, dass die Spätschicht höchstens zwei der drei Wochen aufholt, und sechs Läufe führen den Lieferverzug weiter als offenes Risiko.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Richtig behandelte kritische Stellen in zehn Läufen}
+  \label{tab:laeufe}
+  \begin{tabularx}{\textwidth}{@{}Z L{20mm} L{30mm} L{24mm}@{}}
+    \toprule
+    Typ & Stellen & richtig behandelt & Anteil \\
+    \midrule
+    überholt & 3 & 29 von 30 & 97\,\% \\
+    nicht beschlossen & 2 & 20 von 20 & 100\,\% \\
+    fehlend & 3 & 30 von 30 & 100\,\% \\
+    abzuleiten & 3 & 20 von 30 & 67\,\% \\
+    verwechselbar & 2 & 14 von 20 & 70\,\% \\
+    Summe & 13 & 113 von 130 & 87\,\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Vergleich der Abläufe.} Entwurf~A erreicht eine Faktentreue von \wert{\faktentreue{EntwurfA}}{Wert}\,\% und eine Vollständigkeit von \wert{\vollstaendigkeit{EntwurfA}}{Wert}\,\%.
+\fall{\faktentreue{EntwurfA}-\faktentreue{EntwurfB}}
+  {Er liegt damit bei der Faktentreue um \wert{\faktentreue{EntwurfA}-\faktentreue{EntwurfB}}{}~Prozentpunkte über Entwurf~B}
+  {Er liegt damit bei der Faktentreue um \wert{\faktentreue{EntwurfB}-\faktentreue{EntwurfA}}{}~Prozentpunkte unter Entwurf~B}
+  {Bei der Faktentreue unterscheiden sich die Entwürfe nicht}
+  {Vergleich der Entwürfe: Faktentreue}
+\fall{\mw{EntwurfASoll}-\mw{EntwurfBSoll}}
+  {und enthält \wert[0]{\mw{EntwurfASoll}-\mw{EntwurfBSoll}}{} der 24~Soll-Angaben mehr.}
+  {und enthält \wert[0]{\mw{EntwurfBSoll}-\mw{EntwurfASoll}}{} der 24~Soll-Angaben weniger.}
+  {und enthält gleich viele Soll-Angaben.}
+  {Vergleich der Entwürfe: Vollständigkeit}
+Nach der Prüfung liegt die Faktentreue bei \wert{\faktentreue{EndeA}}{Wert}\,\% in Ablauf~A und \wert{\faktentreue{EndeB}}{Wert}\,\% in Ablauf~B, die Vollständigkeit bei \wert{\vollstaendigkeit{EndeA}}{Wert}\,\% und \wert{\vollstaendigkeit{EndeB}}{Wert}\,\%.
+\fall{\freigabe{EndeA}}
+  {Endfassung~A erfüllt die Freigaberegel;}
+  {Endfassung~A erfüllt die Freigaberegel nicht;}
+  {}
+  {Freigabe Endfassung~A}
+\fall{\freigabe{EndeB}}
+  {Endfassung~B erfüllt sie.}
+  {Endfassung~B erfüllt sie nicht.}
+  {}
+  {Freigabe Endfassung~B}

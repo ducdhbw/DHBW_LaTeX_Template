@@ -1,13 +1,105 @@
 % !TEX root =  master.tex
-% Geplanter Umfang: 2,5 Seiten
+% Geplanter Umfang: 2,5 Seiten (ohne Tabelle)
 \chapter{Diskussion}
 \label{kap:diskussion}
+
+Dieses Kapitel ordnet die Ergebnisse in die Literatur ein, benennt ihre Grenzen und leitet daraus Folgerungen für Prüfung und Freigabe eines Statusberichts ab.
 
 \section{Einordnung anhand der Literatur}
 \label{abs:einordnung}
 
+\textbf{Potenziale.} Das Sprachmodell liefert in weniger als einer halben Minute einen vollständig ausgefüllten Entwurf.
+In allen zehn Läufen stimmen Ampeln, Liefertermin, Montagebeginn und Kostensummen; auch die in der Einleitung genannte Verwechslung von Vorschlag und Beschluss tritt nicht auf.
+Das Übertragen und Ordnen vorhandener Angaben gelingt im untersuchten Fall also zuverlässig.
+Ob daraus eine Zeitersparnis wird, entscheidet nach Gleichung~\ref{gl:zeit} die Prüfung.
+\fall{\gesamtA-\gesamtB}
+  {Die gemessene Verkürzung um \wert[0]{100*(\gesamtA-\gesamtB)/\gesamtA}{}\,\% weist in dieselbe Richtung wie die 40\,\%, die \textcite[187]{noy2023} für Schreibaufgaben ohne Abgleich mit Unterlagen ermitteln.}
+  {Die gemessene Verlängerung um \wert[0]{100*(\gesamtB-\gesamtA)/\gesamtA}{}\,\% weicht von der Verkürzung um 40\,\% ab, die \textcite[187]{noy2023} für Schreibaufgaben ohne Abgleich mit Unterlagen ermitteln.}
+  {Eine Verkürzung, wie sie \textcite[187]{noy2023} für Schreibaufgaben ohne Abgleich mit Unterlagen ermitteln, zeigt sich hier nicht.}
+  {Vergleich des Zeitunterschieds mit den 40\,\% bei Noy und Zhang (2023)}
+Der Eindruck der Beteiligten reicht für diese Bewertung nicht aus: In einem Versuch benötigten 16~erfahrene Softwareentwickler mit KI 19\,\% mehr Zeit, schätzten danach aber, 20\,\% gespart zu haben \autocite[1]{becker2025}.
+
+\textbf{Herausforderungen.} Die Fehler häufen sich dort, wo zwei Unterlagen zu einer neuen Aussage verbunden werden müssen.
+Dass der Lieferverzug kein mögliches Risiko mehr ist, ergibt sich erst aus Risikoregister und E-Mail; dass die Spätschicht nicht ausreicht, erst aus dem Vergleich ihrer Wirkung mit dem neuen Montagebeginn.
+Montagebeginn und Ampeln müssen ebenfalls abgeleitet werden und sind trotzdem immer richtig.
+Für beide enthält der Projektsteckbrief eine ausdrückliche Regel, für die Wirkung der Spätschicht nicht; das ist eine mögliche Erklärung, aber mit einem Fall nicht nachgewiesen.
+Ähnliches beobachten \textcite[412--413]{dellacqua2026}: Bei einer Aufgabe, in der Zahlen mit Hinweisen aus Interviews zu verbinden waren, kamen Beratende ohne KI in 84,5\,\% der Fälle zur richtigen Lösung, mit KI je nach Gruppe nur in 60 oder 70,6\,\%.
+
+Auch die Art der Fehler ist aus der Praxis bekannt.
+In einer Befragung von 79~Personen zu Sprachmodellen im Scrum-Management nannten 65,8\,\% fast richtige Ausgaben als Problem \autocite[1]{perkusich2027}; ein Beispiel ist ein Statusbericht, der Risiken vereinfachte und verspätete Aufgaben falsch darstellte \autocite[23]{perkusich2027}.
+Entwurf~B entspricht diesem Bild: Er enthält eine einzige widersprochene Aussage, und sie betrifft das wichtigste Problem des Projekts.
+Eine hohe Kennzahl kann das verdecken; \textcite[36]{amin2027} weisen darauf hin, dass ein gut bewerteter Statusbericht trotzdem kritische Risiken verschleiern oder notwendige Entscheidungen nicht auslösen kann.
+Die Faktentreue von 97,8\,\% ist daher nur zusammen mit den fehlenden Angaben aussagekräftig.
+
+Auslassungen sind zudem schwer zu entdecken, weil im Text nichts Falsches steht.
+\textcite[391]{manzey2010} unterscheiden entsprechend zwei Folgen von zu großem Vertrauen in automatisierte Hilfen: Menschen folgen einer falschen Empfehlung, oder sie übersehen etwas, worauf die Hilfe nicht hinweist.
+Mehrere Ausgaben miteinander zu vergleichen, hilft hier nicht, denn die Wirkung der Spätschicht fehlt in allen zehn Läufen.
+Auffallen kann die Lücke nur, wenn die prüfende Person die Unterlagen selbst kennt.
+
 \section{Bedingungen und Grenzen der Untersuchung}
 \label{abs:grenzen}
 
+Die Grenzen lassen sich nach vier Arten der Gültigkeit ordnen, die \textcite[153--154]{runeson2009} für Fallstudien unterscheiden.
+
+\textbf{Konstruktvalidität.} Die Faktentreue gewichtet alle Einzelaussagen gleich; ein richtiges Datum zählt so viel wie ein falsch eingeordneter Lieferverzug.
+Auch die Soll-Liste ist eine eigene Festlegung.
+Dass die Spätschicht nicht ausreicht, verlangt die Aufgabe nicht ausdrücklich; ohne diese eine Angabe enthielten neun der zehn Läufe alle entscheidungsrelevanten Angaben.
+Das Ergebnis, dass kein Lauf freigabefähig ist, hängt also stark von dieser Festlegung ab.
+
+\textbf{Interne Validität.} Jeder Ablauf wird von einer anderen Person ausgeführt, deren Vorwissen und Arbeitsweise die Zeiten ebenfalls beeinflussen.
+Beide Autoren bewerten auch den eigenen Bericht und wissen, welcher Entwurf vom Sprachmodell stammt; die Vorbewertung durch KI kann ihr Urteil zusätzlich beeinflussen.
+Die Unterlagen wurden außerdem mit einem Sprachmodell ausgearbeitet und sind für ein anderes möglicherweise leichter zu verarbeiten als gewachsene Projektunterlagen.
+
+\textbf{Externe Validität.} Untersucht werden ein kleiner Fall, ein Modell und eine Eingabe.
+Reale Unterlagen sind umfangreicher, liegen in verschiedenen Formaten vor und enthalten Widersprüche, die sich nicht immer durch das jüngere Datum auflösen lassen.
+Andere Modelle oder Eingaben können bessere oder schlechtere Entwürfe ergeben.
+
+\textbf{Reliabilität.} Eingaben, Ausgaben und Urteile sind dokumentiert; ein erneuter Lauf liefert trotzdem keinen wortgleichen Bericht.
+Wie ein Text in Einzelaussagen zerlegt wird, hängt von den Bewertenden ab.
+Ein Grenzfall zeigt das: Liest man den Eintrag \enquote{R1, offen} nur als \enquote{noch nicht abgeschlossen}, steigt die Faktentreue von Entwurf~B von 97,8 auf 98,9\,\%.
+Bei der getrennten Bewertung kamen die Autoren in \wert[0]{\mw{AbweichendeUrteile}}{Anzahl} Fällen zunächst zu verschiedenen Urteilen.
+
+Aussagekräftiger wäre ein Versuch mit zwei Fällen, in dem beide Autoren je einen Bericht manuell und einen mit KI erstellen.
+Damit ließe sich der Einfluss der Person besser vom Einfluss des Ablaufs trennen.
+
 \section{Prüfung und Freigabe im Projektteam}
 \label{abs:freigabe}
+
+\textbf{Verantwortung.} Für Projektberichte ist die Projektleitung verantwortlich \autocite[75]{bva2026}; daran ändert sich nichts, wenn ein Sprachmodell den Entwurf liefert.
+Ihre Arbeit verlagert sich aber vom Schreiben zum Prüfen.
+Wie sie dabei vorgehen kann, fasst Tabelle~\ref{tab:pruefschritte} zusammen.
+Die Schritte sind aus den beobachteten Fehlern abgeleitet; ihr Nutzen wurde nicht untersucht.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Vorschlag für die Prüfung eines KI-Entwurfs}
+  \label{tab:pruefschritte}
+  \begin{tabularx}{\textwidth}{@{}l Z L{61mm}@{}}
+    \toprule
+    Nr. & Prüfschritt & Anlass im Praxisvergleich \\
+    \midrule
+    1 & Vor dem Lesen des Entwurfs die wichtigsten Angaben aus den Unterlagen notieren & Fehlende Angaben fallen beim Lesen nicht auf. \\
+    2 & Angaben aus mehreren Unterlagen verbinden: Reicht eine Maßnahme aus? Ist ein Risiko eingetreten? & 16 von 17 Abweichungen in den zehn Läufen \\
+    3 & Aussagen ohne Fundstelle belegen oder streichen & Empfehlung zur Schwingungsüberwachung in Entwurf~B \\
+    4 & Vorschläge, Anträge und Beschlüsse unterscheiden & kein Fehler, aber direkte Folgen für den Lenkungsausschuss \\
+    5 & Termine und Beträge mit der neuesten Unterlage vergleichen & kein Fehler in Entwurf~B, mit geringem Aufwand prüfbar \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Vorlage.} Ein Teil der Fehler lässt sich möglicherweise schon vor der Prüfung vermeiden.
+In einem nachträglichen Zusatzlauf wurde die Eingabe mit einer ergänzten Vorlage zehnmal wiederholt: Sie trennt eingetretene Probleme von Risiken und fragt zu jeder Entscheidung nach Kosten, Wirkung und verbleibender Abweichung.
+Den Lieferverzug ordnen nun alle zehn Läufe richtig ein, zuvor waren es vier.
+Die verbleibende Abweichung nennt dagegen nur ein Lauf, und dieser ungenau; die übrigen neun lassen sie offen, obwohl sie sich aus den Unterlagen ergibt.
+Ein eigenes Feld hilft demnach beim Einordnen, ersetzt aber keine Schlussfolgerung.
+Weil die Vorlage in Kenntnis der Fehler geändert wurde, ist das nur ein Hinweis und Teil keiner der Kennzahlen aus Kapitel~\ref{kap:ergebnisse}.
+
+\textbf{Freigabe.} Eine zweite prüfende Person erhöht die Sicherheit nicht ohne Weiteres: In Simulatorversuchen aus der Luftfahrt verringerte ein zweites Besatzungsmitglied die Fehler im Umgang mit automatisierten Hilfen nicht, und auch Schulungen und Hinweise zum Überprüfen blieben wirkungslos \autocite[397]{manzey2010}.
+Wer sich für Gesamtleistung oder Genauigkeit rechtfertigen musste, prüfte dagegen gründlicher und machte weniger Fehler; nach Ansicht der Autoren kann das auch an der höheren Motivation gelegen haben \autocite[396--397]{manzey2010}.
+Auf Statusberichte sind diese Befunde nur mit Vorsicht übertragbar.
+Sie sprechen dafür, die Freigabe einer namentlich benannten Person zuzuordnen und Korrekturen zu dokumentieren; ob eine Prüfliste wie Tabelle~\ref{tab:pruefschritte} allein genügt, bleibt offen.
+
+\textbf{Daten.} Reale Projektunterlagen enthalten Preise, Vertragsinhalte und Namen.
+Bei Diensten über das Internet kann der Betreiber auf die Eingaben zugreifen und sie gegebenenfalls für das Training nutzen \autocite[14]{bsi2025}.
+Namen und Anschriften zu entfernen, genügt in der Regel nicht, um die Eingabe personenbezogener Daten zu vermeiden \autocite[12]{dsk2024}.
+Die Datenschutzkonferenz empfiehlt klare interne Weisungen und betriebliche Konten für die Nutzung von KI-Anwendungen \autocite[9--11]{dsk2024}; für reale Statusberichte kommen deshalb nur Anwendungen infrage, die das Unternehmen dafür freigegeben hat.
