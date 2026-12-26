@@ -9,47 +9,47 @@ Sind Angaben falsch oder fehlen sie, kann eine notwendige Maßnahme ausbleiben o
 Die Erstellung ist arbeitsintensiv, weil Informationen aus verschiedenen Unterlagen oft manuell zusammengeführt werden müssen; \textcite[641]{mengiste2025} beschreiben dies für wöchentliche Bauberichte.
 
 Generative \ac{KI} könnte diesen Aufwand verringern.
-Der Begriff bezeichnet Verfahren, die aus Trainingsdaten scheinbar neue, sinnvolle Inhalte wie Texte, Bilder oder Tonaufnahmen erzeugen \autocite[111]{feuerriegel2024}.
-Eine Befragung unter 2.314 Fachleuten aus 129~Ländern nennt Datenerhebung und Berichtswesen als einen von drei Bereichen, in denen sich KI im Projektmanagement vorrangig auswirkt; die Angaben beruhen allerdings auf Einschätzungen, und 65\,\% der Befragten verfügten über keine oder nur grundlegende KI-Kenntnisse \autocite[10]{mueller2024}.
+Der Begriff bezeichnet Verfahren, die aus Trainingsdaten scheinbar neue, sinnvolle Inhalte wie Texte oder Bilder erzeugen \autocite[111]{feuerriegel2024}.
+Eine Befragung unter 2.314 Fachleuten, von denen 65\,\% höchstens grundlegende KI-Kenntnisse besaßen, nennt Datenerhebung und Berichtswesen als einen von drei Bereichen, in denen sich KI im Projektmanagement vorrangig auswirkt \autocite[10]{mueller2024}.
 
 Messwerte liegen für allgemeine berufliche Schreibaufgaben vor: In einem Experiment mit 453 akademisch ausgebildeten Fachkräften verringerte der Einsatz von ChatGPT die Bearbeitungszeit im Durchschnitt um 40\,\% und erhöhte die bewertete Textqualität um 18\,\% \autocite[187]{noy2023}.
-Die Aufgaben verlangten jedoch weder Kontextwissen noch genaue Faktentreue, und in der Praxis verringert die nötige Prüfung der Ausgaben den Zeitvorteil; nach Einschätzung der Autoren bleibt ChatGPT dennoch oft nützlich \autocite[190--191]{noy2023}.
+Die Aufgaben verlangten jedoch weder Kontextwissen noch genaue Faktentreue, und in der Praxis verringert die nötige Prüfung der Ausgaben den Zeitvorteil \autocite[190--191]{noy2023}.
 
 Für einen Statusbericht ist diese Prüfung notwendig, weil generative Modelle falsche Inhalte wie gesicherte Angaben darstellen und von den Eingaben abweichen können \autocite[6]{autio2024}.
 Beispielsweise kann eine zusätzliche Schicht im Entwurf als genehmigt erscheinen, obwohl sie in den Projektunterlagen nur vorgeschlagen ist; ein solcher Satz klingt plausibel, und der Fehler fällt erst beim Abgleich mit den Unterlagen auf.
 Hinzu kommt, dass übermäßiges Vertrauen in Automatisierung zu unzureichender Überwachung oder verzerrten Entscheidungen führen kann \autocite[230]{parasuraman1997}.
 
-Sprachverarbeitende Verfahren sind in der Forschung zu KI und Projekterfolg bislang selten vertreten: \textcite[6]{su2025} ordnen ihnen nur vier von 61 ausgewerteten Studien zu, dem maschinellen Lernen dagegen 33.
-Offen ist daher, welcher Nutzen beim Statusbericht bleibt, wenn der Aufwand für Prüfung und Korrektur mitzählt.
+In der Übersicht von \textcite[6]{su2025} zu KI und Projekterfolg sind sprachverarbeitende Verfahren mit vier von 61 Studien selten vertreten.
+Zwei weitere Arbeiten erproben generative KI für Projektberichte, vergleichen sie aber nur unvollständig mit der manuellen Erstellung: \textcite[111, 120--121]{alliata2025} bewerten erzeugte Statusberichte nach ihrer Ähnlichkeit mit manuell verfassten Texten, \textcite[646]{mengiste2025} führen für Bauberichte eine Zeitersparnis an, nennen aber keine Messwerte.
+Nach einer Übersicht über 34 Studien zu Sprachmodellen im Management von Soft\-ware\-projekten vernachlässigen bisherige Bewertungen zudem weitgehend den Arbeitsablauf und die Mitwirkung des Menschen \autocite[15, 33]{amin2027}.
+
+Die angeführten Studien lassen damit offen, wie sich KI-gestützte und manuelle Berichterstellung bei gleicher Datengrundlage hinsichtlich Bearbeitungszeit, Faktentreue und Vollständigkeit unterscheiden, wenn Prüfung und Korrektur berücksichtigt werden.
+Der Praxisvergleich dieser Arbeit beantwortet diese Frage für ein einzelnes, fiktives Projekt; die Übertragbarkeit auf andere Projekte bleibt offen.
 
 \section{Zielsetzung, Forschungsfrage und Abgrenzung}
 \label{abs:zielsetzung}
 
-Ziel ist es, die manuelle, vorlagenbasierte Erstellung von Projektstatusberichten mit einem Vorgehen zu vergleichen, bei dem generative KI den Entwurf liefert.
+Ziel ist es, die manuelle, vorlagenbasierte Erstellung eines Projektstatusberichts mit einem Vorgehen zu vergleichen, bei dem generative KI den Entwurf liefert.
 Das Thema KI im Projektmanagement wird damit auf das Projektcontrolling eingegrenzt; der Statusbericht eignet sich dafür, weil sich seine Aussagen mit den Projektdaten abgleichen lassen.
 Aus der Problemstellung ergibt sich die Forschungsfrage:
 
 \begin{quote}
-Welche Potenziale und Grenzen zeigt generative KI bei der Erstellung von Projektstatusberichten im Vergleich zu einem manuellen, vorlagenbasierten Vorgehen hinsichtlich Bearbeitungszeit, Faktentreue und Vollständigkeit?
+Wie unterscheiden sich die manuelle und die KI-gestützte Erstellung eines Projektstatusberichts im untersuchten Fall hinsichtlich Bearbeitungszeit, Faktentreue und Vollständigkeit?
 \end{quote}
 
-Die Forschungsfrage nennt drei Kriterien; ihre Messung beschreibt Kapitel~\ref{abs:raster}.
+Die Bearbeitungszeit umfasst die gesamte Dauer bis zum geprüften Bericht; die Zeit für Prüfung und Korrektur wird gesondert erfasst.
+Bei der Faktentreue wird geprüft, ob die Aussagen des Berichts mit den Ausgangsdaten übereinstimmen, bei der Vollständigkeit, inwieweit der Bericht die in einer Soll-Liste festgelegten Angaben enthält.
+Faktentreue und Vollständigkeit werden jeweils am Entwurf und an der geprüften Endfassung bewertet, weil zwei gleich gute Endfassungen mit sehr unterschiedlichem Korrekturaufwand entstanden sein können (Kapitel~\ref{abs:raster}).
 
-\textbf{Kriterium 1 (Bearbeitungszeit):} Erfasst wird die gesamte Dauer bis zum geprüften Bericht, also einschließlich Prüfung und Korrektur (Kapitel~\ref{abs:zeit}).
-
-\textbf{Kriterium 2 (Faktentreue):} Geprüft wird, ob die Aussagen des Berichts mit den Ausgangsdaten übereinstimmen (Kapitel~\ref{abs:faktentreue}).
-
-\textbf{Kriterium 3 (Vollständigkeit):} Geprüft wird, inwieweit der Bericht die in einer Soll-Liste festgelegten Angaben enthält (Kapitel~\ref{abs:faktentreue}).
-
-Grundlage des Vergleichs ist ein einzelnes, fiktives Projekt aus dem Anlagenbau; die Ergebnisse gelten daher nur für diesen Fall, das eingesetzte Sprachmodell und die gewählten Eingaben.
+Die Ergebnisse gelten nur für den untersuchten Fall aus dem Anlagenbau, das eingesetzte Sprachmodell und die gewählten Eingaben.
 Nicht Bestandteil sind die Auswertung von Unternehmensdaten und ein allgemeiner Nachweis der Wirksamkeit.
-Rechtliche Fragen und veränderte Rollen im Projektteam werden nur behandelt, soweit sie Prüfung und Freigabe des Berichts betreffen (Kapitel~\ref{abs:freigabe}); andere Einsatzfelder von KI, etwa die Projektplanung, stellt Kapitel~\ref{abs:einsatzfelder} im Überblick dar.
+Rechtliche Fragen und veränderte Rollen im Projektteam werden nur behandelt, soweit sie Prüfung und Freigabe des Berichts betreffen (Kapitel~\ref{abs:freigabe}).
 
 \section{Vorgehen und Aufbau}
 \label{abs:vorgehen}
 
-Zur Beantwortung der Forschungsfrage wird die Fachliteratur ausgewertet und ein eigener Praxisvergleich durchgeführt.
-Beide Abläufe des Vergleichs gehen von denselben Projektdaten und derselben Berichtsvorlage aus: In Ablauf~A wird der Bericht manuell verfasst und anschließend geprüft, in Ablauf~B erstellt ein Sprachmodell einen Entwurf, der danach geprüft und korrigiert wird (Kapitel~\ref{abs:ablaeufe}).
-Beide Berichte werden nach demselben Raster bewertet; Modell, Datum, Eingaben, Entwürfe und Korrekturen werden dokumentiert, damit das Vorgehen nachvollziehbar bleibt.
+Auf die Auswertung der Fachliteratur folgt ein eigener Praxisvergleich.
+Beide Abläufe gehen von denselben Projektdaten und derselben Berichtsvorlage aus: In Ablauf~A entsteht der Entwurf manuell, in Ablauf~B durch ein Sprachmodell; anschließend werden beide Entwürfe geprüft und korrigiert (Kapitel~\ref{abs:ablaeufe}).
+Modell, Datum, Eingaben, Entwürfe und Korrekturen werden dokumentiert, damit das Vorgehen nachvollziehbar bleibt.
 
-Kapitel~\ref{kap:grundlagen} behandelt die fachlichen Grundlagen, Kapitel~\ref{kap:ki} Einsatzfelder, Potenziale und Risiken von KI im Projektmanagement, Kapitel~\ref{kap:methodik} die Methodik, Kapitel~\ref{kap:ergebnisse} die Ergebnisse, Kapitel~\ref{kap:diskussion} deren Diskussion und Kapitel~\ref{kap:fazit} Fazit und Ausblick.\label{ende:einleitung}
+Kapitel~\ref{kap:grundlagen} und~\ref{kap:ki} behandeln Grundlagen und Forschungsstand, Kapitel~\ref{kap:methodik} und~\ref{kap:ergebnisse} Methodik und Ergebnisse des Vergleichs; Kapitel~\ref{kap:diskussion} leitet daraus Potenziale und Herausforderungen ab, Kapitel~\ref{kap:fazit} enthält Fazit und Ausblick.\label{ende:einleitung}
