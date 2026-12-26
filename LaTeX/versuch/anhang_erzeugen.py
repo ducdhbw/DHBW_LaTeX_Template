@@ -391,7 +391,7 @@ Grenzfall ist Aussage~52: Liest man \enquote{{R1, offen}} als \enquote{{noch nic
 \section{{Erprobung der ergänzten Vorlage}}
 \label{{anh:zusatzlauf}}
 
-Die Erprobung wurde erst nach der Auswertung der zehn Läufe festgelegt und ist explorativ.
+Die Erprobung ist explorativ: Die Vorlage wurde nach einer ersten Durchsicht der zehn Läufe ergänzt und am 26.12.2026 um 13:14~Uhr gespeichert, die vollständige Auswertung erst danach.
 Geändert ist nur die Vorlage: Abschnitt~5 trennt \enquote{{Eingetretene Probleme}} und \enquote{{Risiken}}, Abschnitt~7 enthält eine Tabelle mit den Spalten Entscheidung, Kosten, Wirkung und verbleibende Abweichung vom Plan.
 
 {tabelle_zusatzlauf()}

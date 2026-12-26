@@ -30,6 +30,10 @@ Lauf 10, Wortlaut: „Liefer- und Montageverschiebung bleiben bestehen; Auswirku
 
 Änderung vom 26.12.2026: Lauf 1 war zunächst als richtig gewertet (1/10). Nach erneuter Prüfung zählt er nicht (0/10). Bei großzügiger Auslegung wären die Läufe 1 und 10 richtig, also höchstens 2/10.
 
+## Zeitlicher Ablauf
+
+Die ergänzte Vorlage wurde am 26.12.2026 um 13:14 Uhr gespeichert. Zu diesem Zeitpunkt waren die zehn Läufe durchgesehen und die beiden Stellen K11 und K12 geprüft. Die vollständige Auswertung (`soll_je_lauf.md`, `kritische_stellen_je_lauf.md`, `einzelaussagen_entwurf_b.md`) wurde erst zwischen 13:32 und 13:34 Uhr gespeichert, also nach dem Zusatzlauf. Die Angabe „ausgewertet“ in `../zusatzlauf/README.md` ist deshalb ungenau; die Datei bleibt als Aufzeichnung vom Zeitpunkt der Festlegung unverändert.
+
 ## Weitere Auffälligkeiten, nicht systematisch gesucht
 
 - Lauf 7: Der Ersatzdienstleister „ist angefragt“. Nach U5 (A5) steht die Anfrage noch aus.
