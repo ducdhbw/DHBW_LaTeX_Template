@@ -56,10 +56,10 @@
 % (!!) FOOTNOTE POSITION NOT RECOMMENDED IN MINT DOMAIN:
 % autocite=footnote
 %
-\usepackage[backend=biber, autocite=inline, style=numeric]{biblatex}    
+\usepackage[backend=biber, autocite=inline, style=apa]{biblatex}    
 
 % Definitionen und Commands (nur die, die NICHT bereits in config.tex definiert sind)
-\newcommand{\indextype}{numeric}
+\newcommand{\indextype}{apa}
 \newcommand{\position}{inline}
 \newcommand{\abs}{\par\vskip 0.2cm\goodbreak\noindent}
 \newcommand{\nl}{\par\noindent}
@@ -68,14 +68,16 @@
 \newcommand{\NN}{{\mathbb N}}
 \newcommand{\imagedir}{img}
 
-% Page Layout
-\oddsidemargin=0mm
-\evensidemargin=0mm
-\textwidth=159mm
-\topmargin=-18mm
-\headsep=10mm
-\textheight=251mm
-\footheight=15mm
+% Page Layout (Vorgabe im Modul: oben, links und rechts 2,5 cm, unten 2 cm)
+\oddsidemargin=-0.4mm
+\evensidemargin=-0.4mm
+\textwidth=160mm
+\topmargin=-15.4mm
+\headheight=6mm
+\headsep=9mm
+\textheight=252mm
+\footheight=8mm
+\footskip=10mm
 
 \makeindex
 
@@ -86,7 +88,7 @@
 % [Alternative zu Verwendung von \initializeBibliography: Citavi ... (dazu eigenes LaTex Coding verwenden)]
 %
 \addbibresource{bibliography.bib}
-\DefineBibliographyStrings{ngerman}{andothers = {{et\,al\adddot}},}
+\DefineBibliographyStrings{ngerman}{andothers = {{et\,al\adddot}}, retrieved = {Abgerufen am}, from = {von}}
 
 % Elementare Konfigurationen und Definitionen werden geladen 
 % @stud: gegebenenfalls anpassen
@@ -97,19 +99,16 @@
 %
 % PERSÖNLICHE ANGABEN (BITTE VOLLSTÄNDIG EINGEBEN zwischen den Klammern: {...})
 %
-\ArtDerArbeit{<Bachelor>/<Projekt>} % "Bachelor" oder "Projekt" wählen
-\TitelDerArbeit{<Titel Ihrer Arbeit>}
-\AutorDerArbeit{<Ihr Vor- und Nachname>}
-\Abteilung{<Ihre Abteilung>}
-\Firma{<Ihre Firma>}
-\Kurs{<Ihr Kurs>}
-\Studienrichtung{<Ihre Studienrichtung>}
-\Matrikelnummer{<Ihre Matrikelnummer>}
-\Studiengangsleiter{<Ihr Studiengangsleiter>}
-\WissBetreuer{<Ihr(e) wissenschaftliche(r) Betreuer(in)>}
-\FirmenBetreuer{<Ihr(e) Firmenbetreuer(in)>}
-\Bearbeitungszeitraum{dd.mm.yyyy -- DD.MM.YYYY}
-\Abgabedatum{dd.mm.yyyy}
+\ArtDerArbeit{Projekt} % "Bachelor" oder "Projekt" wählen
+\TitelDerArbeit{Die Rolle von Künstlicher Intelligenz im~Projektmanagement: Potenziale~und~Herausforderungen}
+\Untertitel{Generative KI im Projektcontrolling -- ein~Vergleich~am~Beispiel~des~Statusberichts}
+\AutorDerArbeit{Thanh Duc Tran, Sedric Wojahn}
+\Matrikelnummer{9279145, 1551228}
+\Kurs{WDSKI25B}
+\Modul{Projektmanagement}
+\WissBetreuer{Kamyar Mansoori}
+\Studiengangsleiter{Prof. Dr. Bernhard Drabant}
+\Abgabedatum{21.02.2027}
 
 \begin{document}
 
@@ -132,7 +131,7 @@
 % \cleardoublepage auf - hier daher KEIN zusätzliches \cleardoublepage,
 % um eine doppelte Leerseite zu vermeiden.
 %
-\input{nondisclosurenotice} 
+%\input{nondisclosurenotice} 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -140,8 +139,8 @@
 %
 % @stud: acknowledge.tex bearbeiten
 %
-\input{acknowledge}
-\cleardoublepage 
+%\input{acknowledge}
+%\cleardoublepage 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -152,37 +151,38 @@
 \tableofcontents
 \cleardoublepage
 
-% Abbildungsverzeichnis
-\phantomsection
-\listoffigures
-\cleardoublepage
+%   Tabellenverzeichnis (einschalten, sobald es Tabellen gibt)
+%\phantomsection
+%\listoftables
+%\cleardoublepage
 
-%   Tabellenverzeichnis
-\phantomsection
-\listoftables
-\cleardoublepage
+% Abbildungsverzeichnis (einschalten, sobald es Abbildungen gibt)
+%\phantomsection
+%\listoffigures
+%\cleardoublepage
 
 %   Listingsverzeichnis / Quelltextverzeichnis
-\phantomsection
-\lstlistoflistings
-\cleardoublepage
+%\phantomsection
+%\lstlistoflistings
+%\cleardoublepage
 
 % Algorithmenverzeichnis
-\phantomsection
-\listofalgorithms
-\cleardoublepage
+%\phantomsection
+%\listofalgorithms
+%\cleardoublepage
 
 % Abkürzungsverzeichnis
 % @stud: acronyms.tex bearbeiten
 \input{acronyms} 
 \cleardoublepage
 
-\onehalfspacing
+\setstretch{1.10}  % entspricht dem Zeilenabstand 1,15 in Word
+\setlength{\emergencystretch}{1.5em}  % vermeidet überbreite Zeilen
 
-%   Kurzfassung / Abstract
+%   Kurzfassung / Abstract (erst schreiben, wenn die Ergebnisse vorliegen)
 % @stud: abstract.tex bearbeiten
-\input{abstract} 
-\cleardoublepage
+%\input{abstract} 
+%\cleardoublepage
 
 \initializeText
 
@@ -199,14 +199,17 @@
 %
 % @stud: einzelne Kapitel bearbeiten und eigene Kapitel hier einfügen
 %
-% Einleitung
+% Kapitel 1: Einleitung
 \input{introduction}
 
-% mehrere Grundlagen- und Forschungs-Kapitel
-\input{chapter1}
-\input{chapter2}
+% Kapitel 2 bis 6
+\input{chapter1}   % Fachliche Grundlagen
+\input{chapter2}   % KI im Projektmanagement
+\input{chapter3}   % Methodik
+\input{chapter4}   % Ergebnisse
+\input{chapter5}   % Diskussion
 
-% Fazit und Ausblick
+% Kapitel 7: Fazit und Ausblick
 \input{conclusion}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -216,9 +219,9 @@
 % @stud: einzelne Anhänge bearbeiten und eigene Anhänge hier einfügen 
 %        die nachfolgenden Zeilen deaktivieren, wenn keine Anhänge verwendet werden
 %
-\initializeAppendix
-\input{appendix1}
-\input{appendix2}
+%\initializeAppendix
+%\input{appendix1}
+%\input{appendix2}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \singlespacing
@@ -232,12 +235,19 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ERKLÄRUNG ZUR NUTZUNG VON KI
+% @stud: kinutzung.tex mit jedem Kapitel ergänzen
+%
+\input{kinutzung}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % INDEX
 % @stud: ggf. auskommentieren, wenn kein Index benötigt wird
 %
-\phantomsection
-\addcontentsline{toc}{chapter}{Index}
-\printindex
+%\phantomsection
+%\addcontentsline{toc}{chapter}{Index}
+%\printindex
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \end{document}

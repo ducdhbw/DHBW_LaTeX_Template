@@ -1,61 +1,55 @@
 % !TEX root =  master.tex
 \chapter{Einleitung}
+\label{kap:einleitung}
 
-Dieses Kapitel enthält die Einleitung mit ihren verschiedenen Abschnitten/Sections und Unterabschnitten.
+\section{Problemstellung}
 
-\section{Beispiel Abschnitt: \LaTeX-Installation}
+Der Projektstatusbericht informiert den Lenkungsausschuss regelmäßig über Kosten, Zeitplan, Umfang, Risiken und Probleme eines Projekts und trägt damit zur Projektsteuerung und Entscheidungsfindung bei \autocite[75--76]{bva2026}.
+Sind Angaben falsch oder fehlen sie, kann eine notwendige Maßnahme ausbleiben oder eine unnötige beschlossen werden.
+Die Erstellung ist arbeitsintensiv, weil Informationen aus verschiedenen Unterlagen oft manuell zusammengeführt werden müssen; \textcite[641]{mengiste2025} beschreiben dies für wöchentliche Bauberichte.
 
-Zur Verwendung von \LaTeX{} ist die Installation einer Distribution, z.~B.~TeX Live oder MiKTeX, sowie eines Editors, z.~B.~TeXstudio oder TeXnicCenter, notwendig.
+Generative \ac{KI} könnte diesen Aufwand verringern.
+Der Begriff bezeichnet Verfahren, die aus Trainingsdaten scheinbar neue, sinnvolle Inhalte wie Texte, Bilder oder Tonaufnahmen erzeugen \autocite[111]{feuerriegel2024}.
+Eine Befragung unter 2.314 Fachleuten aus 129~Ländern nennt Datenerhebung und Berichtswesen als einen von drei Bereichen, in denen sich KI im Projektmanagement vorrangig auswirkt; die Angaben beruhen allerdings auf Einschätzungen, und 65\,\% der Befragten verfügten über keine oder nur grundlegende KI-Kenntnisse \autocite[10]{mueller2024}.
 
-Installieren Sie zun\"achst die Distribution und anschließend den Editor. Beim ersten Start des Editors \"offnet sich ein 
-Konfigurationsassistent, der zun\"achst nach dem Pfad der installierten Distribution fragt. 
+Messwerte liegen für allgemeine berufliche Schreibaufgaben vor: In einem Experiment mit 453 akademisch ausgebildeten Fachkräften verringerte der Einsatz von ChatGPT die Bearbeitungszeit im Durchschnitt um 40\,\% und erhöhte die bewertete Textqualität um 18\,\% \autocite[187]{noy2023}.
+Die Aufgaben verlangten jedoch weder Kontextwissen noch genaue Faktentreue, und in der Praxis verringert die nötige Prüfung der Ausgaben den Zeitvorteil; nach Einschätzung der Autoren bleibt ChatGPT dennoch oft nützlich \autocite[190--191]{noy2023}.
 
-Nach der Installation können Einstellungen z.~B.~f\"ur einen PostScript-Viewer gemacht werden. 
-Dieser Schritt kann ohne Weiteres \"ubersprungen werden. Entscheidend sind die Einstellungen f\"ur den pdf-Viewer. 
+Für einen Statusbericht ist diese Prüfung notwendig, weil generative Modelle falsche Inhalte wie gesicherte Angaben darstellen und von den Eingaben abweichen können \autocite[6]{autio2024}.
+Beispielsweise kann eine zusätzliche Schicht im Entwurf als genehmigt erscheinen, obwohl sie in den Projektunterlagen nur vorgeschlagen ist; ein solcher Satz klingt plausibel, und der Fehler fällt erst beim Abgleich mit den Unterlagen auf.
+Hinzu kommt, dass übermäßiges Vertrauen in Automatisierung zu unzureichender Überwachung oder verzerrten Entscheidungen führen kann \autocite[230]{parasuraman1997}.
 
-Jetzt kann \LaTeX~verwendet werden. Um die Ausgabe eines Dokumentes zu erzeugen, muss das Dokument kompiliert werden (Ausgabe >
-Aktives Dokument > Erstellen und betrachten).
+Sprachverarbeitende Verfahren sind in der Forschung zu KI und Projekterfolg bislang selten vertreten: \textcite[6]{su2025} ordnen ihnen nur vier von 61 ausgewerteten Studien zu, dem maschinellen Lernen dagegen 33.
+Offen ist daher, welcher Nutzen beim Statusbericht bleibt, wenn der Aufwand für Prüfung und Korrektur mitzählt.
 
-\subsection{Beispiel Unterabschnitt: Aufbau eines \LaTeX-Dokuments}
+\section{Zielsetzung, Forschungsfrage und Abgrenzung}
+\label{abs:zielsetzung}
 
-Ein \LaTeX-Dokument besteht in der Regel aus folgenden Komponenten:
-\begin{itemize}
-    \item Pr\"aambel
-    \item Titelseite
-    \item Textteil
-\end{itemize}
+Ziel ist es, die manuelle, vorlagenbasierte Erstellung von Projektstatusberichten mit einem Vorgehen zu vergleichen, bei dem generative KI den Entwurf liefert.
+Das Thema KI im Projektmanagement wird damit auf das Projektcontrolling eingegrenzt; der Statusbericht eignet sich dafür, weil sich seine Aussagen mit den Projektdaten abgleichen lassen.
+Aus der Problemstellung ergibt sich die Forschungsfrage:
 
-\subsection{Beispiel Unterabschnitt auf zweiter Ebene: Pr\"aambel}
-In der Pr\"aambel werden global die Einstellungen f\"ur das gesamte Dokument definiert. Hierbei k\"onnen z.~B.~die Seitenr\"ander, 
-der Zeilenabstand oder auch die Sprache f\"ur die Silbentrennung festgelegt werden. In der ersten Zeile eines jeden Dokumentes wird dabei
-immer die zu verwendende Klasse festgelegt. Standardm\"aßig kann hier die Artikel-Klasse gew\"ahlt werden:
+\begin{quote}
+Welche Potenziale und Grenzen zeigt generative KI bei der Erstellung von Projektstatusberichten im Vergleich zu einem manuellen, vorlagenbasierten Vorgehen hinsichtlich Bearbeitungszeit, Faktentreue und Vollständigkeit?
+\end{quote}
 
-\texttt{\textbackslash documentclass[12pt,titlepage]\{article\}}
+Die Forschungsfrage nennt drei Kriterien; ihre Messung beschreibt Kapitel~\ref{abs:raster}.
 
-In den eckigen Klammern wird dabei u.a. die Standardschriftgr\"o\ss e f\"ur das gesamte Dokument festgelegt. 
+\textbf{Kriterium 1 (Bearbeitungszeit):} Erfasst wird die gesamte Dauer bis zum geprüften Bericht, also einschließlich Prüfung und Korrektur (Kapitel~\ref{abs:zeit}).
 
-Au\ss erdem werden in der Pr\"aambel die f\"ur das Dokument ben\"otigten Pakete festgelegt. Gebr\"auchlich sind vor allem folgende Pakete:
-{\ttfamily
-\begin{itemize}
-    \item \textbackslash usepackage[ngerman]\{babel\}
-    \item \textbackslash usepackage[utf8]\{inputenc\}
-    \item \textbackslash usepackage\{color\}
-    \item \textbackslash usepackage[a4paper]\{geometry\}
-    \item \textbackslash usepackage\{amssymb\}
-    \item \textbackslash usepackage\{amsthm\}
-    \item \textbackslash usepackage\{graphicx\}
-\end{itemize}}
+\textbf{Kriterium 2 (Faktentreue):} Geprüft wird, ob die Aussagen des Berichts mit den Ausgangsdaten übereinstimmen (Kapitel~\ref{abs:faktentreue}).
 
-Im vorliegenden Fall werden die Pakete in der Konfigurationsdatei \texttt{config.tex} festgelegt, deren Inhalt durch 
-\texttt{\textbackslash input\{config\}} in das Hauptdokument \texttt{master.tex} inkludiert wird.
+\textbf{Kriterium 3 (Vollständigkeit):} Geprüft wird, inwieweit der Bericht die in einer Soll-Liste festgelegten Angaben enthält (Kapitel~\ref{abs:faktentreue}).
 
-\subsubsection{Beispiel Unterabschnitt auf zweiter Ebene: Titelseite}
+Grundlage des Vergleichs ist ein einzelnes, fiktives Projekt aus dem Anlagenbau; die Ergebnisse gelten daher nur für diesen Fall, das eingesetzte Sprachmodell und die gewählten Eingaben.
+Nicht Bestandteil sind die Auswertung von Unternehmensdaten und ein allgemeiner Nachweis der Wirksamkeit.
+Rechtliche Fragen und veränderte Rollen im Projektteam werden nur behandelt, soweit sie Prüfung und Freigabe des Berichts betreffen (Kapitel~\ref{abs:freigabe}); andere Einsatzfelder von KI, etwa die Projektplanung, stellt Kapitel~\ref{abs:einsatzfelder} im Überblick dar.
 
-Nachdem die Dokumenten-Klasse und die zu verwendenden Pakete festgelegt worden sind,
-folgt die Titelseite. Da die Titelseite bereits Teil des eigentlichen Dokuments ist, muss ihr
-unbedingt der Befehl \texttt{\textbackslash begin\{document\}} vorausgehen. Am Ende des Dokuments sollte der Befehl
-\texttt{\textbackslash end\{document\}} gesetzt werden. Alles was nach diesem Befehl steht, wird vom Compiler nicht mehr beachtet.
+\section{Vorgehen und Aufbau}
+\label{abs:vorgehen}
 
-\section{Noch ein Beispiel-Abschnitt}
+Zur Beantwortung der Forschungsfrage wird die Fachliteratur ausgewertet und ein eigener Praxisvergleich durchgeführt.
+Beide Abläufe des Vergleichs gehen von denselben Projektdaten und derselben Berichtsvorlage aus: In Ablauf~A wird der Bericht manuell verfasst und anschließend geprüft, in Ablauf~B erstellt ein Sprachmodell einen Entwurf, der danach geprüft und korrigiert wird (Kapitel~\ref{abs:ablaeufe}).
+Beide Berichte werden nach demselben Raster bewertet; Modell, Datum, Eingaben, Entwürfe und Korrekturen werden dokumentiert, damit das Vorgehen nachvollziehbar bleibt.
 
-Der Textteil beinhaltet nun den eigentlichen Text des Dokuments.
+Kapitel~\ref{kap:grundlagen} behandelt die fachlichen Grundlagen, Kapitel~\ref{kap:ki} Einsatzfelder, Potenziale und Risiken von KI im Projektmanagement, Kapitel~\ref{kap:methodik} die Methodik, Kapitel~\ref{kap:ergebnisse} die Ergebnisse, Kapitel~\ref{kap:diskussion} deren Diskussion und Kapitel~\ref{kap:fazit} Fazit und Ausblick.\label{ende:einleitung}

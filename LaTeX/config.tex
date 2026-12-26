@@ -12,6 +12,7 @@
 %%
 %% LANGUAGE SETTINGS
 \usepackage[ngerman]{babel}             % german language
+\renewcommand*{\ngermanhyphenmins}{32}  % keine Trennung nach nur zwei Buchstaben (ei-ner)
 \usepackage[german=quotes]{csquotes}    % correct quoting using \enquote{}
 %\usepackage[english]{babel}          % english language
 %\usepackage{csquotes}                % correct quoting using \enquote{}
@@ -56,12 +57,15 @@
 %\usepackage{mathptmx}         
 % 3) Helvetica
 %\usepackage[scaled=.92]{helvet} 
+% 4) Arial (Vorgabe im Modul), sonst Helvetica
+\IfFileExists{uarial.sty}{\usepackage{uarial}}{\usepackage{helvet}}
 %%%%%%%%%%%%%%%%%%
 %%  SCHRIFTFAMILIE
 %%%%%%%%%%%%%%%%%%
 % ohne Serifen
 \renewcommand*{\familydefault}{\sfdefault}
 \addtokomafont{disposition}{\sffamily}
+\addtokomafont{chapter}{\mdseries}   % Kapiteltitel nicht fett
 %
 % mit Serifen
 %\renewcommand*{\familydefault}{\rmdefault}
@@ -78,6 +82,11 @@
 \setcounter{biburlnumpenalty}{9000}% Ziffern
 \setcounter{biburllcpenalty}{9000}% Kleinbuchstaben
 \setcounter{biburlucpenalty}{9000}% Großbuchstaben
+\AtBeginDocument{%
+  \setlength{\bibitemsep}{\parskip}% Abstand zwischen den Einträgen
+  \appto\UrlNoBreaks{\do\:}% kein Umbruch direkt nach "https:"
+  \appto\biburlsetup{\def\UrlBigBreaks{\do\-}}%
+}
 
 %%
 %% @stud
@@ -120,9 +129,11 @@
 \ohead{\headmark}
 
 \newcommand{\TitelDerArbeit}[1]{\def\DerTitelDerArbeit{#1}\hypersetup{pdftitle={#1}}}
+\newcommand{\Untertitel}[1]{\def\DerUntertitel{#1}}
 \newcommand{\AutorDerArbeit}[1]{\def\DerAutorDerArbeit{#1}\hypersetup{pdfauthor={#1}}}
 \newcommand{\Firma}[1]{\def\DerNameDerFirma{#1}}
 \newcommand{\Kurs}[1]{\def\DieKursbezeichnung{#1}}
+\newcommand{\Modul}[1]{\def\DasModul{#1}}
 \newcommand{\Abteilung}[1]{\def\DerNameDerAbteilung{#1}}
 \newcommand{\Studiengangsleiter}[1]{\def\DerStudiengangsleiter{#1}}
 \newcommand{\WissBetreuer}[1]{\def\DerWissBetreuer{#1}}
